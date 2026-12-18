@@ -2,6 +2,17 @@
 
 Les versions précédentes restent toutes dans l'historique GitHub (onglet « Commits ») : on peut revenir à n'importe laquelle.
 
+## v42
+
+- **Score annoncé plus vite** : une fléchette bien visible part en analyse dès la première image (avant : 2 images),
+  et l'appli attend 100 ms d'immobilité au lieu de 150. Sur le banc d'essai, entre l'impact et le score : ~0,65 s au lieu de ~0,95 s.
+- **Analyse de la pointe ~10 fois moins coûteuse** : la comparaison fine n'est calculée que là où la pointe est cherchée
+  (avant : sur toute la zone). C'était la partie la plus lente sur téléphone.
+- **Moins de calcul au calme** (téléphone moins chaud, donc moins de ralentissement au fil des parties) : les images pleine
+  résolution ne sont gardées que pendant l'analyse d'une fléchette.
+- **Voix** : la voix n'est plus coupée/relancée quand elle ne parlait pas (sur certains téléphones, ça ajoutait un temps mort).
+- **Diagnostic** : Partie → Détection et diagnostic affiche le temps entre le moment où la fléchette est vue et celui où elle est comptée.
+
 ## v41
 
 - **Caméra fluide** : l'aperçu est maintenant la vidéo de la caméra elle-même, affichée par la carte graphique. Il garde la

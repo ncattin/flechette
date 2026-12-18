@@ -729,7 +729,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 (function(){
 "use strict";
 const $=id=>document.getElementById(id);
-const VER="v41";
+const VER="v42";
 /* ---------- langues : français par défaut à chaque démarrage, anglais ou espagnol au choix ---------- */
 // Le choix vaut tant que l'appli est ouverte ; à la fermeture complète, elle repart en français.
 let LANG="fr";try{const l=sessionStorage.getItem("fl_lang");if(l==="en"||l==="es")LANG=l}catch(e){}
@@ -920,9 +920,9 @@ const voice={v:null,en:false,ok:"speechSynthesis" in window,primed:false,
   say(fr,en,cut){
     if(LANG!=="fr"&&settings.voice){const t=(LANG==="en"?(en||fr):frToEs(fr)).replace(/Joueur (\d+)/g,LANG==="en"?"Player $1":"Jugador $1"),lg=LANG==="en"?"en-GB":"es-ES";
       if(NATIVE){this.nsay(t,cut,lg);return}if(!this.ok)return;
-      try{if(cut)speechSynthesis.cancel();const vs=speechSynthesis.getVoices(),v=vs.find(x=>x.lang.toLowerCase().startsWith(LANG)),u=new SpeechSynthesisUtterance(t);
+      try{if(cut&&(speechSynthesis.speaking||speechSynthesis.pending))speechSynthesis.cancel();const vs=speechSynthesis.getVoices(),v=vs.find(x=>x.lang.toLowerCase().startsWith(LANG)),u=new SpeechSynthesisUtterance(t);
         const c=voices.chosen();if(c&&c.v){u.voice=c.v;u.lang=c.v.lang}else if(v){u.voice=v;u.lang=v.lang}else u.lang=lg;u.rate=vRate();u.pitch=vPitch();speechSynthesis.speak(u)}catch(e){}return}
-    if(NATIVE&&settings.voice){this.nsay(fr,cut);return}if(!this.ok||!settings.voice)return;try{if(!this.v)this.pick();if(cut)speechSynthesis.cancel();
+    if(NATIVE&&settings.voice){this.nsay(fr,cut);return}if(!this.ok||!settings.voice)return;try{if(!this.v)this.pick();if(cut&&(speechSynthesis.speaking||speechSynthesis.pending))speechSynthesis.cancel();
     const u=new SpeechSynthesisUtterance(this.en?(en||fr):fr);const c=voices.chosen();if(c&&c.v){u.voice=c.v;u.lang=c.v.lang}else if(this.v){u.voice=this.v;u.lang=this.v.lang}else u.lang="fr-FR";u.rate=vRate();u.pitch=vPitch();speechSynthesis.speak(u)}catch(e){}},
   dart(d){
     if(isPass(d))return["Passe","No score"];
@@ -1841,7 +1841,7 @@ const fpsWatch={n:0,t0:0,fps:0,low:0,on:false,
       else if(now-this.t0>=2000){this.fps=Math.round((pf-this.p0)*1000/(now-this.t0));this.p0=pf;this.t0=now;this.check()}
       if(this.on)video.requestVideoFrameCallback(cb)};video.requestVideoFrameCallback(cb)},
   stop(){this.on=false},
-  async check(){const el=$("camFps");if(el)el.textContent=this.fps+" images/s";const dm=$("detMs");if(dm&&det.stepMs)dm.textContent=Math.round(det.stepMs)+" ms";if(demo||!track||!stream||!stream.__cam)return; // seulement la vraie caméra (pas la démo ni le banc d'essai)
+  async check(){const el=$("camFps");if(el)el.textContent=this.fps+" images/s";const dm=$("detMs");if(dm&&det.stepMs)dm.textContent=Math.round(det.stepMs)+" ms"+(det.lastLat?" · dernière fléchette vue → comptée : "+det.lastLat+" ms":"");if(demo||!track||!stream||!stream.__cam)return; // seulement la vraie caméra (pas la démo ni le banc d'essai)
     // trop lent en très haute résolution (plusieurs mesures d'affilée) : on baisse d'un cran, la fluidité passe avant
     if(this.fps>0&&this.fps<15&&camLevel<CAM_TRIES.length-1&&!document.hidden){if(++this.low>=3){this.low=0;const lv=camLevel+1;
       const prev=camLevel;try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}
@@ -2201,7 +2201,9 @@ const det={
     const mg=sg/g.length,vg=Math.max(1,sg2/g.length-mg*mg);let sl=0,sl2=0,k=0;
     for(let y=1;y<n-1;y++)for(let x=1;x<n-1;x++){const i=y*n+x,l=4*g[i]-g[i-1]-g[i+1]-g[i-n]-g[i+n];sl+=l;sl2+=l*l;k++}
     const vl=sl2/k-(sl/k)**2;return{sharp:Math.round(100*vl/vg),lum:Math.round(mg)}},
-  pushRing(){const F=this.frameF;if(!F||!F.ok)return;this.ringK=((this.ringK||0)+1)%3;this.copyF(F,"ring"+this.ringK);this["ring"+this.ringK].t=performance.now();this.ringN=Math.min(3,(this.ringN||0)+1);
+  pushRing(){const F=this.frameF;if(!F||!F.ok)return;
+    // les images gardées pour la moyenne ne servent que pendant l'analyse d'une fléchette : au calme, on ne les copie pas (moins de calcul, téléphone moins chaud)
+    if(this.phase!=="attente"||this.seenN){this.ringK=((this.ringK||0)+1)%3;this.copyF(F,"ring"+this.ringK);this["ring"+this.ringK].t=performance.now();this.ringN=Math.min(3,(this.ringN||0)+1)}
     // moyenne glissante des images calmes (bruit du capteur réduit), calculée par la carte graphique : sert d'image de référence
     const e=this.emaF;if(!this.emaN||!e||e.w!==F.w||e.h!==F.h){this.copyF(F,"emaF");this.emaN=1}
     else{this.emaN++;e.x.globalAlpha=1/Math.min(4,this.emaN);e.x.drawImage(F.c,0,0);e.x.globalAlpha=1}},
@@ -2382,8 +2384,8 @@ const det={
       this.lastChk=Date.now();this.analyze(cur,cR,minP,t);return}
     if(idle){
       if(hand){this.seenN=0;this.phase="analyse";this.stable=0;this.settleT=Date.now();setStatus("Main devant la cible…","busy")}
-      else if(big>=minP){this.seenN=(this.seenN||0)+1;if(this.seenN>=2){this.phase="analyse";this.stable=0;this.settleT=Date.now();this.seenN=0;setStatus("Analyse…","busy")}}
-      else{this.seenN=0;this.idleN=(this.idleN||0)+1;const nowI=Date.now();
+      else if(big>=minP){this.seenN=(this.seenN||0)+1;if(!this.seenT)this.seenT=performance.now();if(this.seenN>=2||big>=minP*1.6){this.phase="analyse";this.stable=0;this.settleT=Date.now();this.seenN=0;setStatus("Analyse…","busy")}}
+      else{this.seenN=0;this.seenT=0;this.idleN=(this.idleN||0)+1;const nowI=Date.now();
         // nouvelle référence seulement après 300 ms de calme réel (compter les étapes ne suffisait pas : leur rythme varie avec la vitesse du téléphone, et une fléchette floue à son arrivée était avalée par la référence)
         if(big>=minP*.4||!this.calmT0)this.calmT0=nowI;
         if(this.idleN>=4&&(nowI-this.calmT0>=300||this.idleN>=90)){this.idleN=0;this.calmT0=nowI;this.setRef(cur);if(!game.turn.length&&!this.pendingRemoval&&!this.removing)this.empty=cur;this.recal()}}
@@ -2393,7 +2395,7 @@ const det={
       if(bigP<minP*.6){if(!this.stable){this.stT0=Date.now();this.stT0P=performance.now()}this.stable++}else this.stable=0;
       const el=Date.now()-this.settleT;
       // fléchette immobile depuis au moins 200 ms, comparée à l'image d'il y a 120 ms : une fléchette qui vibre encore n'est pas analysée
-      if((this.stable>=2&&Date.now()-this.stT0>=150)||el>2500){this.phase="attente";this.analyze(this.stable>=2?this.lrAvg(cur):cur,cR,minP,t)}
+      if((this.stable>=2&&Date.now()-this.stT0>=100)||el>2500){this.phase="attente";this.analyze(this.stable>=2?this.lrAvg(cur):cur,cR,minP,t)}
     }
     if(this.removing&&Date.now()-this.removing>8000)this.removing=0;
   },
@@ -2558,8 +2560,9 @@ const det={
       if(addDart(d)){hits++;flashDart(game.turn.length-1);setStatus("Touché : "+dlab(d)+(isCricket()?"":" ("+d.value+")"),"hit");
         if(d.alt&&!locked()&&!(isPass(d)&&isPass(d.alt)))setMsg("Sur un fil : "+dlab(d)+" ou "+dlab(d.alt)+" ? Touche « ou "+dlab(d.alt)+" » si besoin","")}
     }
-    if(hits){try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}}
+    if(hits){try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}if(this.seenT)this.lastLat=Math.round(performance.now()-this.seenT)}
     else setStatus("Même fléchette, ignorée","on");
+    this.seenT=0;
   },
   geoCheck(q){ // cohérence 3D : une fléchette plantée en T a son empennage là où la perspective le prévoit
     if(!q.tl||!pose()||!H)return q;
@@ -2692,27 +2695,28 @@ const det={
     const rat=[[],[],[]];for(let j=0;j<c.length;j+=12)for(let k=0;k<3;k++)if(r[j+k]>40)rat[k].push(c[j+k]/r[j+k]);
     const mr=v=>{if(v.length<20)return 1;v.sort((a,b)=>a-b);return Math.min(1.3,Math.max(.77,v[v.length>>1]))};
     const k0=mr(rat[0]),k1=mr(rat[1]),k2=mr(rat[2]);
-    const B=new Uint8Array(N),smp=[],Dm=new Float32Array(N);
-    // différence tolérante aux micro-décalages : chaque pixel est comparé au plus proche de ses voisins dans la référence
-    const near=new Int32Array(N);
-    for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x,j=i*4;
-      // pixel inchangé (écart faible au même endroit) : inutile de chercher parmi les voisins, il ne comptera pas
-      {const a=Math.abs(c[j]-r[j]*k0),b=Math.abs(c[j+1]-r[j+1]*k1),e=Math.abs(c[j+2]-r[j+2]*k2),d=a>b?(a>e?a:e):(b>e?b:e);
-        if(d<11&&i%3){Dm[i]=d;near[i]=j;continue}}
-      let best=1e9,bq=j;
+    // différence tolérante aux micro-décalages : chaque pixel est comparé au plus proche de ses voisins dans la référence.
+    // Calculée seulement aux endroits que le suivi interroge (et sur un échantillon pour le seuil) : ~10 fois moins de calcul sur le téléphone
+    const best9=(x,y)=>{const j=(y*w+x)*4;let best=1e9,bq=j;
       for(let oy=-1;oy<=1;oy++){const yy=y+oy;if(yy<0||yy>=h)continue;for(let ox=-1;ox<=1;ox++){const xx=x+ox;if(xx<0||xx>=w)continue;const q=(yy*w+xx)*4;
         const a=Math.abs(c[j]-r[q]*k0),b=Math.abs(c[j+1]-r[q+1]*k1),e=Math.abs(c[j+2]-r[q+2]*k2),d=a>b?(a>e?a:e):(b>e?b:e);if(d<best){best=d;bq=q}}}
-      Dm[i]=best;near[i]=bq;if(!(i%3))smp.push(best)}
+      this._bq=bq;return best};
+    const smp=[];for(let y=0;y<h;y+=3)for(let x=0;x<w;x++){if((y*w+x)%3)continue;smp.push(best9(x,y))}
     if(this._rfT)this._rfT.push(['diff',performance.now()]);
     smp.sort((a,b)=>a-b);const p35=smp[Math.floor(smp.length*.35)]||1,med=this.fNoise?Math.min(p35*1.3,this.fNoise):p35*1.3,thr=Math.max(11,3.5*med+4),stol=Math.max(6,3*med);
     const thrB=Math.max(thr,3.5*(this.fNoiseB||med)+4); // seuil plus haut sur le sisal clair
-    for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x,j=i*4,q0=near[i];if(Dm[i]<=(r[q0]+r[q0+1]+r[q0+2]>420?thrB:thr)||this.shadowN(c,r,j,stol,q0))continue;
-      // ombre sur un contour (fil, bord de secteur) : on accepte l'ombre si un voisin de la référence l'explique
-      let sh=false;for(let oy=-1;oy<=1&&!sh;oy++){const yy=y+oy;if(yy<0||yy>=h)continue;for(let ox=-1;ox<=1;ox++){const xx=x+ox;if(xx<0||xx>=w)continue;if(this.shadowN(c,r,j,stol,(yy*w+xx)*4)){sh=true;break}}}
-      if(!sh)B[i]=1}
+    const Bs=new Uint8Array(N); // 0 : pas encore calculé, 1 : inchangé, 2 : fléchette
+    const B=i=>{let v=Bs[i];if(v)return v-1;const y=(i/w)|0,x=i-y*w,j=i*4;v=1;
+      const a=Math.abs(c[j]-r[j]*k0),b=Math.abs(c[j+1]-r[j+1]*k1),e=Math.abs(c[j+2]-r[j+2]*k2),d0=a>b?(a>e?a:e):(b>e?b:e);
+      if(d0>=11){const d=best9(x,y),q0=this._bq;
+        if(!(d<=(r[q0]+r[q0+1]+r[q0+2]>420?thrB:thr)||this.shadowN(c,r,j,stol,q0))){
+          // ombre sur un contour (fil, bord de secteur) : on accepte l'ombre si un voisin de la référence l'explique
+          let sh=false;for(let oy=-1;oy<=1&&!sh;oy++){const yy=y+oy;if(yy<0||yy>=h)continue;for(let ox=-1;ox<=1;ox++){const xx=x+ox;if(xx<0||xx>=w)continue;if(this.shadowN(c,r,j,stol,(yy*w+xx)*4)){sh=true;break}}}
+          if(!sh)v=2}}
+      Bs[i]=v;return v-1};
     if(this._rfT)this._rfT.push(['masque',performance.now()]);
-    const on=(x,y)=>{const ix=Math.round(x)-x0,iy=Math.round(y)-y0;if(ix<1||iy<1||ix>=w-1||iy>=h-1)return 0;const i=iy*w+ix;if(!B[i])return 0;
-      return(B[i-1]+B[i+1]+B[i-w]+B[i+w]+B[i-w-1]+B[i-w+1]+B[i+w-1]+B[i+w+1])>=2?1:0};
+    const on=(x,y)=>{const ix=Math.round(x)-x0,iy=Math.round(y)-y0;if(ix<1||iy<1||ix>=w-1||iy>=h-1)return 0;const i=iy*w+ix;if(!B(i))return 0;
+      return(B(i-1)+B(i+1)+B(i-w)+B(i+w)+B(i-w-1)+B(i-w+1)+B(i+w-1)+B(i+w+1))>=2?1:0};
     // 1) recentrage sur l'axe dans la partie déjà détectée (derrière le point de départ)
     // 1) axe réel de la fléchette : on essaie plusieurs angles et décalages, on garde celui qui reste le plus longtemps sur la fléchette
     const band0=Math.max(1.5,1.6*gl),gap0=Math.max(5,11*g);
