@@ -2,6 +2,12 @@
 
 Les versions précédentes restent toutes dans l'historique GitHub (onglet « Commits ») : on peut revenir à n'importe laquelle.
 
+## v45
+
+- **« D'oh ! » sur un 26** : quand les 3 fléchettes du tour sont 20, 5 et 1 en simple (dans n'importe quel ordre),
+  la voix annonce la fléchette normalement puis joue un « D'oh ! » de dessin animé (généré avec ElevenLabs, intégré à l'appli :
+  fonctionne sans internet et dans l'appli Android). Interrupteur dans Partie → « Bruitage D'oh ! ».
+
 ## v44
 
 - **Page d'accueil redessinée**, style moderne et épuré : fond sombre uni, cible dessinée au trait, gros bouton
