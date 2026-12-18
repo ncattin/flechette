@@ -2,6 +2,12 @@
 
 Les versions précédentes restent toutes dans l'historique GitHub (onglet « Commits ») : on peut revenir à n'importe laquelle.
 
+## v44
+
+- **Page d'accueil redessinée**, style moderne et épuré : fond sombre uni, cible dessinée au trait, gros bouton
+  « Nouvelle partie », cartes Joueurs / Statistiques / Réglages avec icônes. Une partie en cours s'affiche dans une carte
+  avec le score de chaque joueur et le bouton « Reprendre la partie ».
+
 ## v43
 
 - **Page d'accueil** au lancement : Reprendre la partie (si une partie est en cours), Nouvelle partie, Joueurs, Statistiques, Réglages.

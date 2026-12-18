@@ -84,29 +84,50 @@ h1 .mark{position:relative;width:.95em;height:.95em;border-radius:50%;flex:none;
 .iconbtn.sq svg{color:var(--cream)}
 .iconbtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent)}
 .iconbtn[aria-pressed="true"] svg{color:#fff}
-/* ---------- page d'accueil ---------- */
-.home{position:fixed;inset:0;z-index:18;overflow-y:auto;background:
-    radial-gradient(90% 55% at 50% -8%,rgba(227,36,43,.16) 0%,transparent 60%),
-    radial-gradient(70% 50% at 100% 100%,rgba(30,158,85,.10) 0%,transparent 70%),var(--night);
-  padding:calc(14px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
-.homeIn{max-width:520px;min-height:100%;margin:0 auto;display:flex;flex-direction:column;gap:16px}
-.homeHead{display:flex;align-items:center;justify-content:space-between}
-.homeHead h1{font-size:2.3rem}
-.homeBoard{flex:1;min-height:110px;max-height:34vh;aspect-ratio:1;align-self:center;border-radius:50%;
-  background:radial-gradient(circle,var(--red) 0 4%,var(--green) 5% 9%,transparent 10% 56%,var(--red) 57% 61%,transparent 62% 90%,var(--green) 91% 95%,#0d0d0d 96%),
-    repeating-conic-gradient(from -9deg,#141414 0 18deg,var(--cream) 18deg 36deg);
-  box-shadow:0 0 0 5px #0d0d0d,0 0 0 6px rgba(227,36,43,.35),0 20px 60px -12px rgba(227,36,43,.4)}
-.homeBtns{display:flex;flex-direction:column;gap:10px}
-.hbtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:1px solid var(--line);background:var(--deck2);color:var(--cream);border-radius:var(--r-lg);padding:16px 18px;text-align:left}
-.hbtn .hb{font-family:var(--display);font-style:italic;font-weight:800;font-size:1.7rem;line-height:1.05}
-.hbtn .hs{font-size:.9rem;color:var(--muted)}
-.hbtn.go{background:linear-gradient(180deg,var(--accent),var(--accent2));border-color:transparent;box-shadow:0 14px 30px -16px var(--accent)}
-.hbtn.go .hs{color:rgba(255,255,255,.85)}
-.hbtn.resume{background:linear-gradient(180deg,#1f8a4c,#17703d);border-color:transparent}
-.hbtn.resume .hs{color:rgba(255,255,255,.88)}
-.hrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.hbtn.small{align-items:center;padding:14px 6px}.hbtn.small .hb{font-size:1.15rem;font-style:normal;font-family:var(--body);font-weight:700}
-.home .ver{margin:0}
+/* ---------- page d'accueil (moderne, épurée) ---------- */
+.home{position:fixed;inset:0;z-index:18;overflow-y:auto;background:#0E0E10;color:#F2F2F3;font-family:var(--body);
+  padding:calc(16px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px))}
+.homeIn{max-width:480px;min-height:100%;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.hHead{display:flex;align-items:center;justify-content:space-between}
+.hBrand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem;letter-spacing:.01em}
+.hLogo{width:26px;height:26px;border-radius:50%;
+  background:radial-gradient(circle,var(--red) 0 16%,#0E0E10 17% 40%,var(--red) 41% 52%,#0E0E10 53% 70%,var(--red) 71% 100%)}
+.hFlag{width:38px;height:38px;border-radius:50%;border:1px solid #26262B;background:#17171A;display:flex;align-items:center;justify-content:center;padding:0}
+.hFlag svg{width:20px;height:14px;border-radius:2px}
+.hMain{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.hArt{display:block;width:min(46vw,190px);height:auto;margin:0 0 22px}
+body.homeResume .hArt{display:none}
+.hTitle{font-family:var(--body);font-style:normal;font-weight:700;font-size:2.15rem;line-height:1.1;letter-spacing:-.02em;margin:0;display:block}
+.hSub{margin:6px 0 0;color:#8E8E96;font-size:.98rem}
+.hSub:empty{display:none}
+.hResume{display:flex;flex-direction:column;gap:12px;text-align:left;width:100%;border:1px solid #26262B;background:#17171A;border-radius:20px;padding:16px 18px;color:inherit}
+.hrTop{display:flex;justify-content:space-between;align-items:center}
+.hrLab{font-size:.8rem;font-weight:600;color:#8E8E96;text-transform:uppercase;letter-spacing:.08em}
+.hrMode{font-size:.85rem;font-weight:600;color:#F2F2F3;background:#232327;border-radius:999px;padding:4px 10px}
+.hrList{display:flex;flex-direction:column;gap:6px}
+.hrRow{display:flex;justify-content:space-between;align-items:baseline;font-size:1rem;color:#C9C9CF}
+.hrRow b{font-variant-numeric:tabular-nums;font-size:1.25rem;color:#F2F2F3}
+.hrRow.me{color:#F2F2F3;font-weight:600}.hrRow.me::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:8px;align-self:center}
+.hrRow span{flex:1}
+.hrGo{display:flex;align-items:center;justify-content:center;gap:8px;background:#F2F2F3;color:#0E0E10;border-radius:14px;padding:13px;font-weight:700;font-size:1rem}
+.hrGo svg{width:18px;height:18px}
+.hActions{display:flex;flex-direction:column;gap:12px}
+.hPrimary{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:none;border-radius:18px;padding:18px;background:var(--red);color:#fff;font-weight:700;font-size:1.12rem}
+.hPrimary svg{width:22px;height:22px}
+.hGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hTile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:0;border:1px solid #26262B;background:#17171A;border-radius:18px;padding:16px 6px;color:#F2F2F3;font-weight:600;font-size:.9rem}
+.hTile svg{width:24px;height:24px;color:#B9B9C0}
+.hTile span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.hPrimary:active,.hTile:active,.hResume:active{transform:scale(.98)}
+.hVer{margin:4px 0 0;text-align:center;font-size:.75rem;color:#5E5E66}
+@media (orientation:landscape) and (min-width:560px){
+  .home{padding-top:calc(12px + env(safe-area-inset-top,0px))}
+  .homeIn{max-width:900px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:12px 32px}
+  .hHead{grid-column:1/-1}
+  .hMain{justify-content:center}
+  .hActions{justify-content:center}
+  .hTitle{font-size:1.9rem}
+}
 .btn.danger{color:#fff;background:rgba(227,36,43,.2);border-color:rgba(227,36,43,.6)}
 #quitSheet .panel,#plSheet .panel{gap:8px}
 #quitSheet .lab.small{margin:-2px 0 6px;text-align:center}
@@ -646,19 +667,31 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 <!-- page d'accueil -->
 <div class="home" id="home" hidden>
   <div class="homeIn">
-    <div class="homeHead"><h1><span class="mark" aria-hidden="true"></span><span class="ttl">Fléchette</span></h1>
-      <button class="iconbtn sq flag" id="homeLang" aria-label="Langue"></button></div>
-    <div class="homeBoard" aria-hidden="true"></div>
-    <div class="homeBtns">
-      <button class="hbtn resume" id="hResume" hidden><span class="hb">Reprendre la partie</span><span class="hs" id="hResumeTxt"></span></button>
-      <button class="hbtn go" id="hNew"><span class="hb">Nouvelle partie</span><span class="hs">301 · 501 · 701 · Cricket · Libre</span></button>
-      <div class="hrow">
-        <button class="hbtn small" id="hPlayers"><span class="hb">Joueurs</span></button>
-        <button class="hbtn small" id="hStats"><span class="hb">Statistiques</span></button>
-        <button class="hbtn small" id="hSet"><span class="hb">Réglages</span></button>
+    <header class="hHead">
+      <div class="hBrand"><span class="hLogo" aria-hidden="true"></span><span>Fléchette</span></div>
+      <button class="hFlag" id="homeLang" aria-label="Langue"></button>
+    </header>
+    <div class="hMain">
+      <div class="hIntro">
+        <svg class="hArt" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#2C2C32" stroke-width="1.2"><circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="44"/><circle cx="60" cy="60" r="38"/><circle cx="60" cy="60" r="24"/><circle cx="60" cy="60" r="20"/><line x1="63.1" y1="40.2" x2="68.4" y2="6.7"/><line x1="69.1" y1="42.2" x2="84.5" y2="11.9"/><line x1="74.1" y1="45.9" x2="98.2" y2="21.8"/><line x1="77.8" y1="50.9" x2="108.1" y2="35.5"/><line x1="79.8" y1="56.9" x2="113.3" y2="51.6"/><line x1="79.8" y1="63.1" x2="113.3" y2="68.4"/><line x1="77.8" y1="69.1" x2="108.1" y2="84.5"/><line x1="74.1" y1="74.1" x2="98.2" y2="98.2"/><line x1="69.1" y1="77.8" x2="84.5" y2="108.1"/><line x1="63.1" y1="79.8" x2="68.4" y2="113.3"/><line x1="56.9" y1="79.8" x2="51.6" y2="113.3"/><line x1="50.9" y1="77.8" x2="35.5" y2="108.1"/><line x1="45.9" y1="74.1" x2="21.8" y2="98.2"/><line x1="42.2" y1="69.1" x2="11.9" y2="84.5"/><line x1="40.2" y1="63.1" x2="6.7" y2="68.4"/><line x1="40.2" y1="56.9" x2="6.7" y2="51.6"/><line x1="42.2" y1="50.9" x2="11.9" y2="35.5"/><line x1="45.9" y1="45.9" x2="21.8" y2="21.8"/><line x1="50.9" y1="42.2" x2="35.5" y2="11.9"/><line x1="56.9" y1="40.2" x2="51.6" y2="6.7"/></g><circle cx="60" cy="60" r="6" fill="none" stroke="#3A3A42" stroke-width="1.2"/><circle cx="60" cy="60" r="2.6" fill="#E3242B"/></svg>
+        <h1 class="hTitle" id="hTitle">Prêt à jouer ?</h1>
+        <p class="hSub" id="hSub"></p>
       </div>
+      <button class="hResume" id="hResume" hidden>
+        <span class="hrTop"><span class="hrLab">Partie en cours</span><span class="hrMode" id="hResumeMode"></span></span>
+        <span class="hrList" id="hResumeTxt"></span>
+        <span class="hrGo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l10-6.5z" fill="currentColor" stroke="none"/></svg>Reprendre la partie</span>
+      </button>
     </div>
-    <p class="ver" id="homeVer"></p>
+    <div class="hActions">
+      <button class="hPrimary" id="hNew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Nouvelle partie</span></button>
+      <div class="hGrid">
+        <button class="hTile" id="hPlayers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.3.2 3.9 1.8 4.5 4.8"/></svg><span>Joueurs</span></button>
+        <button class="hTile" id="hStats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg><span>Statistiques</span></button>
+        <button class="hTile" id="hSet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg><span>Réglages</span></button>
+      </div>
+      <p class="hVer" id="homeVer"></p>
+    </div>
   </div>
 </div>
 
@@ -809,7 +842,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 (function(){
 "use strict";
 const $=id=>document.getElementById(id);
-const VER="v43";
+const VER="v44";
 /* ---------- langues : français par défaut à chaque démarrage, anglais ou espagnol au choix ---------- */
 // Le choix vaut tant que l'appli est ouverte ; à la fermeture complète, elle repart en français.
 let LANG="fr";try{const l=sessionStorage.getItem("fl_lang");if(l==="en"||l==="es")LANG=l}catch(e){}
@@ -826,7 +859,7 @@ const I18N={
 "Ajuster à la main":["Adjust by hand","Ajustar a mano"],"Voir la détection":["Show detection","Ver la detección"],"Quitter la démo":["Exit demo","Salir de la demo"],
 "+ Fléchette":["+ Dart","+ Dardo"],"Tour suivant":["Next turn","Siguiente turno"],
 "Touche une fléchette pour corriger son score, ou un joueur pour modifier son total.":["Tap a dart to fix its score, or a player to edit their total.","Toca un dardo para corregir su puntuación, o un jugador para cambiar su total."],
-"Simple":["Single","Simple"],"Double":["Double","Doble"],"Triple":["Treble","Triple"],"Bull 50":["Bull 50","Diana 50"],"Raté":["Miss","Fallo"],"Reprendre la partie":["Resume game","Reanudar la partida"],"Nouvelle partie":["New game","Nueva partida"],"Joueurs":["Players","Jugadores"],"Réglages":["Settings","Ajustes"],
+"Simple":["Single","Simple"],"Double":["Double","Doble"],"Triple":["Treble","Triple"],"Bull 50":["Bull 50","Diana 50"],"Raté":["Miss","Fallo"],"Prêt à jouer ?":["Ready to play?","¿Listo para jugar?"],"Bon retour !":["Welcome back!","¡Bienvenido de nuevo!"],"Partie en cours":["Game in progress","Partida en curso"],"Aucun joueur enregistré":["No saved players","Ningún jugador guardado"],"Reprendre la partie":["Resume game","Reanudar la partida"],"Nouvelle partie":["New game","Nueva partida"],"Joueurs":["Players","Jugadores"],"Réglages":["Settings","Ajustes"],
 "Accueil":["Home","Inicio"],"Quitter la partie ?":["Leave the game?","¿Salir de la partida?"],"Pause : retour à l'accueil":["Pause: back to home","Pausa: volver al inicio"],"La partie reste dans « Reprendre la partie ».":["The game stays under “Resume game”.","La partida queda en «Reanudar la partida»."],
 "Abandonner la partie":["Abandon the game","Abandonar la partida"],"Elle est enregistrée « non finie » dans les statistiques.":["It is saved as “unfinished” in the statistics.","Se guarda como «sin terminar» en las estadísticas."],"Continuer à jouer":["Keep playing","Seguir jugando"],
 "Créer":["Create","Crear"],"Nouveau joueur":["New player","Nuevo jugador"],"Aucun joueur enregistré pour l'instant.":["No saved players yet.","Aún no hay jugadores guardados."],"La partie en cours sera abandonnée. Continuer ?":["The current game will be abandoned. Continue?","La partida en curso se abandonará. ¿Continuar?"],"Cadence reçue :":["Frame rate:","Fotogramas:"],"analyse :":["analysis:","análisis:"],"Passe":["No score","Nada"],"aucune marque":["no mark","ninguna marca"],
@@ -934,7 +967,7 @@ const I18P=[
 [/^La mise à jour a échoué : (.+)$/,"Update failed: $1","La actualización ha fallado: $1"],
 [/^Touche « Nouvelle partie » pour jouer à (\d+)$/,"Tap “New game” to play with $1","Toca «Nueva partida» para jugar con $1"],
 [/^Impossible d'ouvrir la caméra \((.+)\)\. Le comptage manuel reste disponible\.$/,"Cannot open the camera ($1). Manual scoring is still available.","No se puede abrir la cámara ($1). El conteo manual sigue disponible."],
-[/^Caméra passée en (\d+)p pour rester fluide$/,"Camera switched to $1p to stay smooth","Cámara cambiada a $1p para ir fluida"],[/^Vidéo prête \(([\d.]+) Mo\)$/,"Video ready ($1 MB)","Vídeo listo ($1 MB)"],[/^Enregistrement vidéo impossible : (.+)$/,"Video recording failed: $1","No se puede grabar vídeo: $1"],
+[/^Caméra passée en (\d+)p pour rester fluide$/,"Camera switched to $1p to stay smooth","Cámara cambiada a $1p para ir fluida"],[/^(\d+) joueurs?( · (\d+) parties? jouées?)?$/,"$1 players · $3 games played","$1 jugadores · $3 partidas jugadas"],[/^Vidéo prête \(([\d.]+) Mo\)$/,"Video ready ($1 MB)","Vídeo listo ($1 MB)"],[/^Enregistrement vidéo impossible : (.+)$/,"Video recording failed: $1","No se puede grabar vídeo: $1"],
 [/^Partage impossible : (.+)$/,"Sharing failed: $1","No se puede compartir: $1"],[/^Nom du joueur (\d+)$/,"Player $1 name","Nombre del jugador $1"],
 [/^Monter (.+)$/,"Move $1 up","Subir a $1"],[/^Supprimer (.+) des personnes enregistrées \?$/,"Delete $1 from saved people?","¿Eliminar a $1 de las personas guardadas?"],[/^Supprimer (.+)$/,"Delete $1","Eliminar $1"],
 [/^Moyenne par partie \((\d+) dernières\)$/,"Average per game (last $1)","Media por partida (últimas $1)"],
@@ -1599,7 +1632,11 @@ function homeOn(){return document.body.classList.contains("homeOn")}
 function inProgress(){return game&&!game.over&&gameStarted()}
 function showHome(){
   const r=$("hResume");r.hidden=!inProgress();
-  if(!r.hidden){const e=evalTurn();$("hResumeTxt").textContent=modeTxt(game.mode)+" · "+game.players.map((p,i)=>p.name+" "+(isCricket()?e.ps[i].score:i===game.cur?(e.bust?game.turnStart:e.rem):p.score)).join(" · ")}
+  if(!r.hidden){const e=evalTurn(),L=$("hResumeTxt");L.innerHTML="";$("hResumeMode").textContent=modeTxt(game.mode);
+    game.players.forEach((p,i)=>{const row=document.createElement("span");row.className="hrRow"+(i===game.cur?" me":"");const n=document.createElement("span");n.textContent=p.name;
+      const v=document.createElement("b");v.textContent=isCricket()?e.ps[i].score:i===game.cur?(e.bust?game.turnStart:e.rem):p.score;row.append(n,v);L.append(row)})}
+  $("hTitle").textContent=r.hidden?"Prêt à jouer ?":"Bon retour !";document.body.classList.toggle("homeResume",!r.hidden);
+  {const np=(settings.roster||[]).length,ng=loadHist().length;$("hSub").textContent=(np?np+(np>1?" joueurs":" joueur"):"Aucun joueur enregistré")+(ng?" · "+ng+(ng>1?" parties jouées":" partie jouée"):"")}
   $("homeVer").textContent="Fléchette "+VER;$("homeLang").innerHTML=$("langBtn").innerHTML;
   document.body.classList.add("homeOn");$("home").hidden=false;det.paused=true;trTree($("home"));
 }
