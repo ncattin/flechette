@@ -2,6 +2,16 @@
 
 Les versions précédentes restent toutes dans l'historique GitHub (onglet « Commits ») : on peut revenir à n'importe laquelle.
 
+## v43
+
+- **Page d'accueil** au lancement : Reprendre la partie (si une partie est en cours), Nouvelle partie, Joueurs, Statistiques, Réglages.
+- **Bouton maison** en haut à gauche pendant la partie : Pause (retour à l'accueil, la partie reste à reprendre),
+  Abandonner (enregistrée « non finie » dans les statistiques) ou Continuer à jouer. Rien n'est compté pendant qu'on est sur l'accueil.
+- **Pointes en acier foncé** (fléchettes Winmau MvG de Nathan) : la caméra prenait la pointe pour l'ombre de la fléchette et
+  s'arrêtait au bout du fût (~2 cm trop court). Si la zone juste après le fût est devenue plus sombre, la longueur de la pointe est ajoutée.
+  Banc d'essai avec ces fléchettes (empennages jaunes, noirs, tige verte) : ~44 % justes en v42 → ~67 % (erreur typique 1-3 mm au lieu de 7-18 mm).
+  Les fléchettes à pointe claire ne sont pas touchées par ce changement.
+
 ## v42
 
 - **Score annoncé plus vite** : une fléchette bien visible part en analyse dès la première image (avant : 2 images),

@@ -84,6 +84,45 @@ h1 .mark{position:relative;width:.95em;height:.95em;border-radius:50%;flex:none;
 .iconbtn.sq svg{color:var(--cream)}
 .iconbtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent)}
 .iconbtn[aria-pressed="true"] svg{color:#fff}
+/* ---------- page d'accueil ---------- */
+.home{position:fixed;inset:0;z-index:18;overflow-y:auto;background:
+    radial-gradient(90% 55% at 50% -8%,rgba(227,36,43,.16) 0%,transparent 60%),
+    radial-gradient(70% 50% at 100% 100%,rgba(30,158,85,.10) 0%,transparent 70%),var(--night);
+  padding:calc(14px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.homeIn{max-width:520px;min-height:100%;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.homeHead{display:flex;align-items:center;justify-content:space-between}
+.homeHead h1{font-size:2.3rem}
+.homeBoard{flex:1;min-height:110px;max-height:34vh;aspect-ratio:1;align-self:center;border-radius:50%;
+  background:radial-gradient(circle,var(--red) 0 4%,var(--green) 5% 9%,transparent 10% 56%,var(--red) 57% 61%,transparent 62% 90%,var(--green) 91% 95%,#0d0d0d 96%),
+    repeating-conic-gradient(from -9deg,#141414 0 18deg,var(--cream) 18deg 36deg);
+  box-shadow:0 0 0 5px #0d0d0d,0 0 0 6px rgba(227,36,43,.35),0 20px 60px -12px rgba(227,36,43,.4)}
+.homeBtns{display:flex;flex-direction:column;gap:10px}
+.hbtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:1px solid var(--line);background:var(--deck2);color:var(--cream);border-radius:var(--r-lg);padding:16px 18px;text-align:left}
+.hbtn .hb{font-family:var(--display);font-style:italic;font-weight:800;font-size:1.7rem;line-height:1.05}
+.hbtn .hs{font-size:.9rem;color:var(--muted)}
+.hbtn.go{background:linear-gradient(180deg,var(--accent),var(--accent2));border-color:transparent;box-shadow:0 14px 30px -16px var(--accent)}
+.hbtn.go .hs{color:rgba(255,255,255,.85)}
+.hbtn.resume{background:linear-gradient(180deg,#1f8a4c,#17703d);border-color:transparent}
+.hbtn.resume .hs{color:rgba(255,255,255,.88)}
+.hrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hbtn.small{align-items:center;padding:14px 6px}.hbtn.small .hb{font-size:1.15rem;font-style:normal;font-family:var(--body);font-weight:700}
+.home .ver{margin:0}
+.btn.danger{color:#fff;background:rgba(227,36,43,.2);border-color:rgba(227,36,43,.6)}
+#quitSheet .panel,#plSheet .panel{gap:8px}
+#quitSheet .lab.small{margin:-2px 0 6px;text-align:center}
+.homebtn{flex:none}
+/* barre du haut : bouton Partie en icône seule (la place va au bouton Accueil) */
+#openSettings{font-size:0;gap:0;padding:0;width:38px;height:38px;justify-content:center}
+#openSettings svg{width:18px;height:18px}
+.top h1{min-width:0;overflow:hidden}
+@media (max-width:400px){.top h1 .ttl{display:none}}
+.hbtn.small{min-width:0;overflow:hidden}
+.top{justify-content:flex-start}.top .topbtns{margin-left:auto}
+body.homeOn .app,body.homeOn .far{visibility:hidden}
+@media (orientation:landscape) and (min-width:560px){
+  .homeIn{max-width:860px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:14px 28px}
+  .homeHead{grid-column:1/-1}.homeBoard{grid-row:2;max-height:62vh;width:min(100%,62vh)}.homeBtns{grid-row:2;justify-content:center}.home .ver{grid-column:1/-1}
+}
 /* grand écran */
 .far{position:fixed;inset:0;z-index:15;background:var(--night);display:flex;flex-direction:column;gap:8px;
   padding:calc(8px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
@@ -502,7 +541,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   body.cricket .cboard .c svg{width:clamp(13px,2.5vh,20px);height:clamp(13px,2.5vh,20px)}
   body.cricket .cboard .t{font-size:clamp(.85rem,2.4vh,1.15rem);padding:1px 0}
 }
-@media (orientation:landscape) and (min-width:560px) and (max-width:900px){h1 .ttl{display:none}}
+@media (orientation:landscape) and (min-width:560px) and (max-width:900px){.top h1 .ttl{display:none}}
 @media (orientation:landscape) and (min-width:560px) and (max-height:430px){
   .camtools button{padding:5px 11px;font-size:.8rem}
   .co .t{font-size:1rem}
@@ -513,12 +552,12 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 <body>
 <div class="app">
   <header class="top">
+    <button class="iconbtn sq homebtn" id="homeBtn" aria-label="Accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button>
     <h1><span class="mark" aria-hidden="true"></span><span class="ttl">Fléchette</span></h1>
     <div class="topbtns">
     <button class="iconbtn sq flag" id="langBtn" aria-label="Langue : Français"><svg viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg></button>
     <button class="iconbtn sq" id="farBtn" aria-label="Grand écran, lisible de loin" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
     <button class="iconbtn sq" id="openStats" aria-label="Statistiques"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></button>
-    <button class="iconbtn sq" id="newBtn" aria-label="Nouvelle partie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
     <button class="iconbtn" id="openSettings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Partie</button>
     </div>
   </header>
@@ -602,6 +641,46 @@ input[type=range]{width:100%;accent-color:var(--accent)}
     <div class="farMsg" id="farMsg"></div>
   </div>
   <div class="farTable" id="farTable" aria-label="Tableau des scores"></div>
+</div>
+
+<!-- page d'accueil -->
+<div class="home" id="home" hidden>
+  <div class="homeIn">
+    <div class="homeHead"><h1><span class="mark" aria-hidden="true"></span><span class="ttl">Fléchette</span></h1>
+      <button class="iconbtn sq flag" id="homeLang" aria-label="Langue"></button></div>
+    <div class="homeBoard" aria-hidden="true"></div>
+    <div class="homeBtns">
+      <button class="hbtn resume" id="hResume" hidden><span class="hb">Reprendre la partie</span><span class="hs" id="hResumeTxt"></span></button>
+      <button class="hbtn go" id="hNew"><span class="hb">Nouvelle partie</span><span class="hs">301 · 501 · 701 · Cricket · Libre</span></button>
+      <div class="hrow">
+        <button class="hbtn small" id="hPlayers"><span class="hb">Joueurs</span></button>
+        <button class="hbtn small" id="hStats"><span class="hb">Statistiques</span></button>
+        <button class="hbtn small" id="hSet"><span class="hb">Réglages</span></button>
+      </div>
+    </div>
+    <p class="ver" id="homeVer"></p>
+  </div>
+</div>
+
+<!-- quitter la partie -->
+<div class="sheet top" id="quitSheet" role="dialog" aria-modal="true" aria-labelledby="quitTitle">
+  <div class="panel">
+    <div class="khead"><h2 id="quitTitle">Quitter la partie ?</h2><button class="kx" id="quitX" aria-label="Fermer">×</button></div>
+    <button class="btn go bigbtn" id="quitPause">Pause : retour à l'accueil</button>
+    <p class="lab small">La partie reste dans « Reprendre la partie ».</p>
+    <button class="btn bigbtn danger" id="quitAbandon">Abandonner la partie</button>
+    <p class="lab small">Elle est enregistrée « non finie » dans les statistiques.</p>
+    <button class="btn" id="quitCancel">Continuer à jouer</button>
+  </div>
+</div>
+
+<!-- joueurs enregistrés -->
+<div class="sheet top" id="plSheet" role="dialog" aria-modal="true" aria-labelledby="plTitle">
+  <div class="panel">
+    <div class="khead"><h2 id="plTitle">Joueurs</h2><button class="kx" id="plX" aria-label="Fermer">×</button></div>
+    <div class="prow"><input type="text" id="plNew" maxlength="16" placeholder="Nouveau joueur" aria-label="Prénom du nouveau joueur" autocomplete="off" autocapitalize="words" enterkeyhint="done"><button class="create" id="plAdd">Créer</button></div>
+    <div class="startlist" id="plList" data-empty="Aucun joueur enregistré pour l'instant."></div>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status" hidden><span id="toastTxt"></span><button class="btn primary" id="toastBtn" hidden></button><button class="tx" id="toastX" aria-label="Fermer">×</button></div>
@@ -722,6 +801,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
     <p id="winSub" style="margin:0"></p>
     <div class="wstats" id="winStats"></div>
     <div class="row"><button class="btn" id="winUndo">Corriger</button><button class="btn" id="winEnd" hidden>Terminer</button><button class="btn go" id="winGo" hidden>Continuer</button><button class="btn go" id="winAgain">Rejouer</button></div>
+    <button class="btn" id="winHome">Accueil</button>
   </div>
 </div>
 
@@ -729,7 +809,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 (function(){
 "use strict";
 const $=id=>document.getElementById(id);
-const VER="v42";
+const VER="v43";
 /* ---------- langues : français par défaut à chaque démarrage, anglais ou espagnol au choix ---------- */
 // Le choix vaut tant que l'appli est ouverte ; à la fermeture complète, elle repart en français.
 let LANG="fr";try{const l=sessionStorage.getItem("fl_lang");if(l==="en"||l==="es")LANG=l}catch(e){}
@@ -746,7 +826,10 @@ const I18N={
 "Ajuster à la main":["Adjust by hand","Ajustar a mano"],"Voir la détection":["Show detection","Ver la detección"],"Quitter la démo":["Exit demo","Salir de la demo"],
 "+ Fléchette":["+ Dart","+ Dardo"],"Tour suivant":["Next turn","Siguiente turno"],
 "Touche une fléchette pour corriger son score, ou un joueur pour modifier son total.":["Tap a dart to fix its score, or a player to edit their total.","Toca un dardo para corregir su puntuación, o un jugador para cambiar su total."],
-"Simple":["Single","Simple"],"Double":["Double","Doble"],"Triple":["Treble","Triple"],"Bull 50":["Bull 50","Diana 50"],"Raté":["Miss","Fallo"],"Cadence reçue :":["Frame rate:","Fotogramas:"],"analyse :":["analysis:","análisis:"],"Passe":["No score","Nada"],"aucune marque":["no mark","ninguna marca"],
+"Simple":["Single","Simple"],"Double":["Double","Doble"],"Triple":["Treble","Triple"],"Bull 50":["Bull 50","Diana 50"],"Raté":["Miss","Fallo"],"Reprendre la partie":["Resume game","Reanudar la partida"],"Nouvelle partie":["New game","Nueva partida"],"Joueurs":["Players","Jugadores"],"Réglages":["Settings","Ajustes"],
+"Accueil":["Home","Inicio"],"Quitter la partie ?":["Leave the game?","¿Salir de la partida?"],"Pause : retour à l'accueil":["Pause: back to home","Pausa: volver al inicio"],"La partie reste dans « Reprendre la partie ».":["The game stays under “Resume game”.","La partida queda en «Reanudar la partida»."],
+"Abandonner la partie":["Abandon the game","Abandonar la partida"],"Elle est enregistrée « non finie » dans les statistiques.":["It is saved as “unfinished” in the statistics.","Se guarda como «sin terminar» en las estadísticas."],"Continuer à jouer":["Keep playing","Seguir jugando"],
+"Créer":["Create","Crear"],"Nouveau joueur":["New player","Nuevo jugador"],"Aucun joueur enregistré pour l'instant.":["No saved players yet.","Aún no hay jugadores guardados."],"La partie en cours sera abandonnée. Continuer ?":["The current game will be abandoned. Continue?","La partida en curso se abandonará. ¿Continuar?"],"Cadence reçue :":["Frame rate:","Fotogramas:"],"analyse :":["analysis:","análisis:"],"Passe":["No score","Nada"],"aucune marque":["no mark","ninguna marca"],
 "Supprimer":["Delete","Eliminar"],"Fermer":["Close","Cerrar"],"Modifier le total":["Edit total","Modificar total"],"Score":["Score","Puntuación"],"Enregistrer":["Save","Guardar"],
 "Jeu":["Game type","Juego"],"Libre":["Free","Libre"],"Cricket":["Cricket","Cricket"],
 "Sortie (comment on termine la partie)":["Checkout (how the game ends)","Salida (cómo se termina la partida)"],
@@ -1364,6 +1447,7 @@ if(NATIVE)try{NATIVE.Plugins.App.addListener("backButton",()=>{
   const s=document.querySelector(".sheet.show");if(s){if(s.id!=="winSheet")closeSheet(s.id);return}
   if(calibrating){$("calibCancel").click();return}
   if(settings.far){setFar(false);return}
+  if(!homeOn()){$("homeBtn").click();return}
   if(document.querySelector(".app").classList.contains("tools-on")){$("toolsBtn").click();return}
   NATIVE.Plugins.App.minimizeApp()})}catch(e){}
 
@@ -1510,10 +1594,37 @@ $("newGame").onclick=()=>{hideSheet("setSheet");newGame();det.resetRef();askStar
 $("winAgain").onclick=()=>{hideSheet("winSheet");newGame();det.resetRef();askStart(true)};
 $("winUndo").onclick=()=>undo();
 // bouton « + » de la barre du haut : revenir à la page Nouvelle partie à tout moment
-$("newBtn").onclick=()=>{if(gameStarted()&&!game.over&&!confirm(tr("Arrêter la partie en cours et en préparer une nouvelle ?")))return;
-  newGame();det.resetRef();askStart(true)}; // newGame garde les statistiques de la partie arrêtée
+/* ---------- page d'accueil, pause et abandon ---------- */
+function homeOn(){return document.body.classList.contains("homeOn")}
+function inProgress(){return game&&!game.over&&gameStarted()}
+function showHome(){
+  const r=$("hResume");r.hidden=!inProgress();
+  if(!r.hidden){const e=evalTurn();$("hResumeTxt").textContent=modeTxt(game.mode)+" · "+game.players.map((p,i)=>p.name+" "+(isCricket()?e.ps[i].score:i===game.cur?(e.bust?game.turnStart:e.rem):p.score)).join(" · ")}
+  $("homeVer").textContent="Fléchette "+VER;$("homeLang").innerHTML=$("langBtn").innerHTML;
+  document.body.classList.add("homeOn");$("home").hidden=false;det.paused=true;trTree($("home"));
+}
+function hideHome(){document.body.classList.remove("homeOn");$("home").hidden=true;det.paused=false;det.resetRef();det.pendingRemoval=false;render()}
+$("homeBtn").onclick=()=>{if(inProgress())showSheet("quitSheet");else showHome()};
+$("quitPause").onclick=()=>{hideSheet("quitSheet");showHome()};
+$("quitAbandon").onclick=()=>{hideSheet("quitSheet");newGame();showHome()}; // newGame enregistre la partie arrêtée (non finie) dans les statistiques
+$("quitCancel").onclick=$("quitX").onclick=()=>hideSheet("quitSheet");
+$("hResume").onclick=hideHome;
+$("hNew").onclick=()=>{if(inProgress()&&!confirm(tr("La partie en cours sera abandonnée. Continuer ?")))return;newGame();det.resetRef();askStart(true)};
+$("hStats").onclick=openStats;
+$("hSet").onclick=()=>{renderSettings();fillVoices();showSheet("setSheet")};
+$("homeLang").onclick=openLang;
+$("winHome").onclick=()=>{hideSheet("winSheet");newGame();showHome()};
+// joueurs enregistrés (créer, supprimer)
+function renderPl(){const L=$("plList");L.innerHTML="";(settings.roster||[]).forEach(n=>{const r=document.createElement("div");r.className="srow";
+  const b=document.createElement("button");b.type="button";b.textContent=n;b.tabIndex=-1;
+  const x=document.createElement("button");x.type="button";x.className="rm";x.textContent="×";x.setAttribute("aria-label","Supprimer "+n);
+  x.onclick=()=>{if(!confirm(tr("Supprimer "+n+" des personnes enregistrées ?")))return;settings.roster=settings.roster.filter(q=>q!==n);save("fl_settings",settings);renderPl()};
+  r.append(b,x);L.append(r)});trTree(L)}
+function plCreate(){const inp=$("plNew"),v=inp.value.trim();if(!v)return inp.focus();if(!settings.roster.includes(v)){settings.roster.push(v);save("fl_settings",settings)}inp.value="";renderPl()}
+$("hPlayers").onclick=()=>{renderPl();showSheet("plSheet")};
+$("plAdd").onclick=plCreate;$("plNew").addEventListener("keydown",e=>{if(e.key==="Enter")plCreate()});$("plX").onclick=()=>hideSheet("plSheet");
 $("startGo").onclick=()=>{if(!stSel.length)return;settings.mode=stMode;settings.out=stOut;settings.players=stSel.slice();save("fl_settings",settings);
-  newGame();det.resetRef();startWith(startPick)};
+  newGame();if(homeOn())hideHome();det.resetRef();startWith(startPick)};
 $("stMode").querySelectorAll("button").forEach(b=>b.onclick=()=>{stMode=b.dataset.v;renderStart()});
 $("stOut").querySelectorAll("button").forEach(b=>b.onclick=()=>{stOut=b.dataset.v;renderStart()});
 $("stAdd").onclick=stCreate;$("stNew").addEventListener("keydown",e=>{if(e.key==="Enter")stCreate()});
@@ -2314,7 +2425,7 @@ const det={
   diff(a,b,j){const r=Math.abs(a[j]-b[j]),g=Math.abs(a[j+1]-b[j+1]),bl=Math.abs(a[j+2]-b[j+2]);return r>g?(r>bl?r:bl):(g>bl?g:bl)},
   step(){
     if(this.inAn){this.inAn=false;if(this.refFpend&&this.curF){this.refFpend=false;this.copyF(this.curF,"refF")}} // la référence devient l'image analysée
-    if(!this.enabled||calibrating||!H||!this.ctx||!vw||video.readyState<2)return;
+    if(!this.enabled||this.paused||calibrating||!H||!this.ctx||!vw||video.readyState<2)return;
     this.snapV();
     if(!this.track()){
       this.lostN++;this.prev=null;
@@ -2669,11 +2780,15 @@ const det={
     if(ep<2||ptLen>=ep*.85)ext=lastAny;         // la pointe en métal est visible : on la suit jusqu'au bout
     else ext=Math.max(lastAny,barrel+ep);       // pointe peu visible : bout du fût + longueur de pointe
     let fx0=0,fy0=0,fn=0;P.forEach(([x,y],k)=>{if(pr[k]<=mn+1.6){fx0+=x;fy0+=y;fn++}});fx0/=fn;fy0/=fn;this._tail=[fx0,fy0]; // bout côté empennage
-    const ex=tx+dx*ext,ey=ty+dy*ext;let rf=this.refineF(tx,ty,dx,dy,[fx0,fy0]);
+    const ex=tx+dx*ext,ey=ty+dy*ext;this._rfInfo=null;let rf=this.refineF(tx,ty,dx,dy,[fx0,fy0]);
+    // pointe foncée (acier noirci) : la caméra la prend pour une ombre et le suivi fin s'arrête au bout du fût.
+    // Si le fût a bien été vu mais presque pas de pointe derrière, et que le suivi grossier (qui ajoute la longueur d'une pointe) va plus loin, on le suit.
+    {const ri=this._rfInfo;if(!window.__noExt&&rf&&ri&&ri.seenBar&&ri.front!=null&&!ri.occ&&(ri.last-ri.front)/ri.g<ri.PL*.35&&ri.dark>=.15){const mm=Math.max(.2,this.mm),sh=((ex-rf[0])*dx+(ey-rf[1])*dy)/mm;
+      if(sh>4&&sh<30){rf=[rf[0]+dx*sh*mm,rf[1]+dy*sh*mm,rf[2]];if(window.__fl)this._rfInfo.ext2=+sh.toFixed(1)}}}
     // suivi fin parti un peu plus loin que le suivi grossier (qui écarte les ombres) : il a sans doute continué dans l'ombre de la pointe.
     // Au-delà de ~22 mm d'écart, c'est le suivi grossier qui s'est perdu : on garde le suivi fin.
     if(rf&&!window.__noClamp){const ov=((rf[0]-ex)*dx+(rf[1]-ey)*dy)/Math.max(.2,this.mm);if(ov>3.5&&ov<22){const k=ov*Math.max(.2,this.mm);rf=[rf[0]-dx*k,rf[1]-dy*k,rf[2]]}}
-    if(window.__fl)this._tr={u,ax:[dx,dy],t0:[tx,ty],ext:[ex,ey],rf:rf?[rf[0],rf[1]]:null};
+    if(window.__fl)this._tr={u,ax:[dx,dy],t0:[tx,ty],ext:[ex,ey],rf:rf?[rf[0],rf[1]]:null,ri:this._rfInfo};
     return rf||[Math.round(ex),Math.round(ey),999];
   },
   refineF(ex,ey,dx,dy,tail){dx=+dx;dy=+dy; // suivi fin en pleine résolution : de l'extrémité trouvée jusqu'à la pointe, le long de l'axe de la fléchette
@@ -2784,6 +2899,11 @@ const det={
     // pointe métallique pas vue du tout (même couleur que la cible) : bout du fût + longueur habituelle d'une pointe
     // (pointe noire, ou pointe sur un fond de même couleur) : on ajoute toute la longueur de la pointe, apprise sur les fléchettes où elle se voit
     const PL=this.ptLen||22;
+    // juste après le bout suivi, sur la longueur d'une pointe : l'image est-elle plus sombre qu'avant (pointe en acier foncé, prise pour une ombre) ?
+    let dkN=0,dkK=0;for(let s2=last+2;s2<=last+PL*g;s2+=1){let kn=false,dk=false;for(let o=-band;o<=band;o+=1){const ix=Math.round(X1+dx*s2+qx2*(off+o))-x0,iy=Math.round(Y1+dy*s2+qy2*(off+o))-y0;
+        if(ix<0||iy<0||ix>=w||iy>=h)continue;const j=(iy*w+ix)*4,sr=r[j]*k0+r[j+1]*k1+r[j+2]*k2;if(sr<200)continue;kn=true;if(c[j]+c[j+1]+c[j+2]<sr*.8){dk=true;break}}
+      if(kn){dkK++;if(dk)dkN++}}
+    this._rfInfo={front,last,PL,dark:dkK?+(dkN/dkK).toFixed(2):-1,barW:+barW.toFixed(1),gl:+gl.toFixed(2),g:+g.toFixed(2),occ,wsN:wsAll.length,seenBar};
     if(front!==null&&barW/gl>=5&&(last-front)/g<.5)end=Math.min(lim,Math.max(last,front+PL*g)); // pointe pas (ou à peine) vue
     else if(!occ&&front!==null&&barW/gl>=5){const pl=(last-front)/g;if(pl>12&&pl<36){(this.ptH=this.ptH||[]).push(pl);if(this.ptH.length>15)this.ptH.shift();const so=this.ptH.slice().sort((a,b)=>a-b);if(so.length>=3)this.ptLen=Math.max(16,Math.min(32,so[so.length>>1]))}}
     if(this._rfT)this._rfT.push(['fin',performance.now()]);
@@ -2857,7 +2977,8 @@ $("demoBtn").onclick=()=>{voice.prime();
   startStream(C.captureStream(30),true).catch(()=>camFail("La démo n'a pas pu démarrer sur ce navigateur."));
 };
 
-{const sg=loadGame();if(sg&&sg.game&&Array.isArray(sg.game.players)&&sg.game.players.length){game=sg.game;undoStack=sg.undo||[];det.pendingRemoval=false;render();if(game.over)try{showWin(false)}catch(e){newGame()}}else{newGame();askStart()}}
+{const sg=loadGame();if(sg&&sg.game&&Array.isArray(sg.game.players)&&sg.game.players.length){game=sg.game;undoStack=sg.undo||[];det.pendingRemoval=false;if(game.over)newGame();else render()}else newGame()}
+showHome(); // au lancement : la page d'accueil (« Reprendre la partie » si une partie était en cours)
 setMsg("Prêt : active la caméra ou compte à la main","");
 setLang(LANG);
 /* ---------- mise à jour depuis GitHub (appli Android) ---------- */
@@ -2911,7 +3032,7 @@ if(NATIVE)setTimeout(()=>UPD.check(false),4000); // vérification discrète au d
 if(/[?&](banc|test)\b/.test(location.search)){
   window.__fl={get Hi(){return Hi},applyH,startStream:s=>startStream(s,false),get game(){return game},det,scoreAt,lab,R,ORDER,settings,newGame,applyZoom,
     ready:()=>!autoCal.on&&!!H&&!!det.ctx,addDart,mk,nextTurn};
-  if(/[?&]banc\b/.test(location.search)){const sc=document.createElement("script");sc.src="banc.js";document.body.append(sc)}
+  if(/[?&]banc\b/.test(location.search)){hideHome();const sc=document.createElement("script");sc.src="banc.js";document.body.append(sc)}
 }
 })();
 </script>
