@@ -73,12 +73,25 @@ const noise=[0,1,2].map(()=>{const c=document.createElement("canvas");c.width=c.
 /* ---------- fléchettes ---------- */
 const LIGHT=nrm([-.12,.75,-.65]); // direction de la lumière (du plafond, devant la cible)
 const FLC=["#ffcc00","#2a8cff","#ff3d8b","#22c55e","#f97316"];
-function mkDart(bx,by,col){
+function mkDart(bx,by,col,tk){
   const d=nrm([gauss()*.1,-.22+gauss()*.12,1]),e1=nrm(cross(d,[0,0,1]).map((v,i)=>v+(i===0?1e-3:0))),e2=nrm(cross(d,e1)),rot=rnd()*Math.PI;
   const f1=e1.map((v,i)=>v*Math.cos(rot)+e2[i]*Math.sin(rot)),f2=cross(d,f1);
-  return{bx,by,d,f1,f2,col,P:s=>[bx+d[0]*s,by+d[1]*s,d[2]*s]};
+  const T=TYPES[tk]||TYPES.std;
+  return{bx,by,d,f1,f2,col:T.fc||col,T,P:s=>[bx+d[0]*s,by+d[1]*s,d[2]*s]};
 }
-const PARTS=[[0,24,1.15,.35,"#c9cacd"],[24,72,3.6,3.6,"#55585e"],[72,108,2.6,2.4,"#1e1e22"]]; // pointe, fût, tige : [début, fin, rayon début, rayon fin, couleur]
+// modèles de fléchettes : ?type=std|noire|courte|longue|or|fine|pnoire|mix (mix : un modèle différent à chaque volée)
+// pointe, fût, tige : [début, fin, rayon début, rayon fin, couleur] ; fl : [début, fin, demi-largeur] de l'empennage ; fc : couleur imposée de l'empennage
+const TYPES={
+  std:{parts:[[0,24,1.15,.35,"#c9cacd"],[24,72,3.6,3.6,"#55585e"],[72,108,2.6,2.4,"#1e1e22"]],fl:[104,150,17]},
+  noire:{parts:[[0,24,1.15,.35,"#c9cacd"],[24,72,3.4,3.4,"#1b1b1d"],[72,108,2.6,2.4,"#111"]],fl:[104,150,17],fc:"#151515"},
+  courte:{parts:[[0,22,1.15,.35,"#c9cacd"],[22,64,3.8,3.8,"#6a6d72"],[64,82,2.6,2.4,"#1e1e22"]],fl:[78,116,16]},
+  longue:{parts:[[0,32,1.2,.35,"#d4d5d8"],[32,84,3.3,3.3,"#45484d"],[84,126,2.6,2.4,"#d8d8d8"]],fl:[122,170,18]},
+  or:{parts:[[0,24,1.15,.35,"#c9cacd"],[24,70,3.6,3.6,"#b8962e"],[70,104,2.6,2.4,"#eeeeee"]],fl:[100,146,17],fc:"#f4f4f4"},
+  fine:{parts:[[0,26,1.1,.35,"#c9cacd"],[26,70,2.9,2.9,"#7a7d82"],[70,110,2.2,2,"#1e1e22"]],fl:[106,150,9]},
+  pnoire:{parts:[[0,24,1.15,.35,"#2b2b2e"],[24,72,3.6,3.6,"#55585e"],[72,108,2.6,2.4,"#1e1e22"]],fl:[104,150,17]}
+};
+const TYPE=Q.get("type")||"std",TLIST=Object.keys(TYPES);
+let PARTS=TYPES.std.parts;
 function drawSeg(x,A,B,rA,rB,col,shadow){const a=proj(A),b=proj(B);if(!a||!b)return;
   const wa=rA*F/a[2],wb=rB*F/b[2],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l;
   x.beginPath();x.moveTo(a[0]+nx*wa,a[1]+ny*wa);x.lineTo(b[0]+nx*wb,b[1]+ny*wb);x.lineTo(b[0]-nx*wb,b[1]-ny*wb);x.lineTo(a[0]-nx*wa,a[1]-ny*wa);x.closePath();
@@ -87,8 +100,8 @@ function drawSeg(x,A,B,rA,rB,col,shadow){const a=proj(A),b=proj(B);if(!a||!b)ret
 function flight(D,s0,s1,w){return[[s0,0],[s0+12,w],[s1,w],[s1,0],[s1,-w],[s0+12,-w]]}
 function drawDart(x,D,shadow){
   const P=shadow?(s=>{const p=D.P(s),t=-p[2]/LIGHT[2];return[p[0]+LIGHT[0]*t,p[1]+LIGHT[1]*t,.2]}):D.P;
-  for(const[s0,s1,r0,r1,col]of PARTS)drawSeg(x,P(s0),P(s1),r0,r1,shadow?"#000":col,shadow);
-  for(const[k,f]of [[0,D.f1],[1,D.f2]]){const pts=flight(D,104,150,17).map(([s,o])=>{const p=D.P(s);let q=[p[0]+f[0]*o,p[1]+f[1]*o,p[2]+f[2]*o];if(shadow){const t=-q[2]/LIGHT[2];q=[q[0]+LIGHT[0]*t,q[1]+LIGHT[1]*t,.2]}return proj(q)});
+  for(const[s0,s1,r0,r1,col]of D.T.parts)drawSeg(x,P(s0),P(s1),r0,r1,shadow?"#000":col,shadow);
+  for(const[k,f]of [[0,D.f1],[1,D.f2]]){const pts=flight(D,D.T.fl[0],D.T.fl[1],D.T.fl[2]).map(([s,o])=>{const p=D.P(s);let q=[p[0]+f[0]*o,p[1]+f[1]*o,p[2]+f[2]*o];if(shadow){const t=-q[2]/LIGHT[2];q=[q[0]+LIGHT[0]*t,q[1]+LIGHT[1]*t,.2]}return proj(q)});
     if(pts.some(p=>!p))continue;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();
     x.fillStyle=shadow?"#000":D.col;x.globalAlpha=shadow?1:(k?.82:.95);x.fill();x.globalAlpha=1}
 }
@@ -150,7 +163,8 @@ function poll(){
     if(!tr){ghosts++;res.push({kind:"fantome",got:FL.lab(d)});continue}
     tr.matched=true;L("détecté "+FL.lab(d)+" (vrai "+tr.label+")");const err=d.b?Math.hypot(d.b[0]-tr.bx,d.b[1]-tr.by):null;
     res.push({kind:"vue",want:tr.label,got:FL.lab(d),ok:tr.label===FL.lab(d),err,lat:performance.now()-tr.at,bd:boundaryDist(tr.bx,tr.by),bx:tr.bx,by:tr.by,bounce:tr.bounce,
-      cal:calErr(),gb:d.b,fb:!!(d.dbg&&d.dbg.fb),geo:d.dbg&&d.dbg.geo,turn:turnN,idx:turnTruth.indexOf(tr),pose:C,dir:tr.dir});
+      cal:calErr(),gb:d.b,fb:!!(d.dbg&&d.dbg.fb),geo:d.dbg&&d.dbg.geo,extErr:(()=>{try{const g=d.dbg;if(!g||!g.ext)return null;const B=FL.det.p2b(g.ext[0],g.ext[1]);return+Math.hypot(B[0]-tr.bx,B[1]-tr.by).toFixed(1)}catch(e){return null}})(),
+      rfShort:(()=>{try{const g=d.dbg;if(!g||!g.ext||!g.rf)return null;const a=g.ax;return+(((g.ext[0]-g.rf[0])*a[0]+(g.ext[1]-g.rf[1])*a[1])).toFixed(1)}catch(e){return null}})(),turn:turnN,idx:turnTruth.indexOf(tr),pose:C,dir:tr.dir});
     if(err>4&&FL.det.curF)try{const De=FL.det,F=De.curF,c=document.createElement("canvas");c.width=F.w;c.height=F.h;const x=c.getContext("2d");x.drawImage(F.c,0,0);
       const k=F.w/De.bw,tv=proj([tr.bx,tr.by,0]),T=[(tv[0]-De.bx-De.off[0])*k,(tv[1]-De.by-De.off[1])*k],sP=F.w/De.PW;
       x.lineWidth=2;x.strokeStyle="#0f0";x.beginPath();x.arc(T[0],T[1],7,0,7);x.stroke();
@@ -163,7 +177,13 @@ function poll(){
         if(g.ext){const e=P(g.ext);x.strokeStyle="#f0f";x.lineWidth=2;x.beginPath();x.arc(e[0],e[1],5,0,7);x.stroke()}
         x.fillStyle="#fff";x.font="14px sans-serif";x.fillText("blob "+g.nc+"/"+g.nb+" px, taches "+g.na+", gardées "+g.nk+(g.rf?"":"  (pas d'affinage)"),8,44)}
       x.fillStyle="#fff";x.font="bold 18px sans-serif";x.fillText("vrai "+tr.label+"  vu "+FL.lab(d)+"  "+err.toFixed(1)+" mm",8,22);
-      snaps.push({i:res.length-1,url:c.toDataURL("image/jpeg",.85)})}catch(e){}}
+      snaps.push({i:res.length-1,url:c.toDataURL("image/jpeg",.85)});
+      // différence pleine résolution (image analysée − référence), ×4 : la pointe doit y apparaître
+      if(De.refF&&De.refF.ok&&De.refF.w===F.w){const a=F.x.getImageData(0,0,F.w,F.h),b=De.refF.x.getImageData(0,0,F.w,F.h),o=new ImageData(F.w,F.h);
+        for(let j=0;j<a.data.length;j+=4){for(let k=0;k<3;k++)o.data[j+k]=Math.min(255,4*Math.abs(a.data[j+k]-b.data[j+k]));o.data[j+3]=255}
+        const c2=document.createElement("canvas");c2.width=F.w;c2.height=F.h;c2.getContext("2d").putImageData(o,0,0);snaps.push({i:(res.length-1)+"d",url:c2.toDataURL("image/jpeg",.85)});
+        const c3=document.createElement("canvas");c3.width=F.w;c3.height=F.h;c3.getContext("2d").drawImage(De.refF.c,0,0);snaps.push({i:(res.length-1)+"r",url:c3.toDataURL("image/jpeg",.85)})}
+    }catch(e){}}
 }
 setInterval(poll,100);
 // temps de calcul de la détection (une étape toutes les 100 ms, analyse complète quand une fléchette arrive)
@@ -196,7 +216,7 @@ async function run(){
   while(turnN*3<NT){
     turnTruth=[];turnN++;
     for(let k=0;k<3&&(turnN-1)*3+k<NT;k++){
-      const[bx,by]=throwPos(),D=mkDart(bx,by,FLC[(turnN+k)%FLC.length]),tr={bx,by,dir:D.d,label:FL.lab(FL.scoreAt(bx,by)),at:performance.now(),landed:true,bounce:rnd()<.06};
+      const[bx,by]=throwPos(),D=mkDart(bx,by,FLC[(turnN+k)%FLC.length],TYPE==="mix"?TLIST[turnN%TLIST.length]:TYPE),tr={bx,by,dir:D.d,label:FL.lab(FL.scoreAt(bx,by)),at:performance.now(),landed:true,bounce:rnd()<.06};
       darts.push(D);turnTruth.push(tr);bump=rnd()<.15?12:0;L("lancer "+tr.label+(tr.bounce?" (rebond)":""));
       if(tr.bounce){await wait(1600);darts.splice(darts.indexOf(D),1);tr.bounceGone=true;await wait(1800)}else await wait(3400);
     }

@@ -85,53 +85,72 @@ h1 .mark{position:relative;width:.95em;height:.95em;border-radius:50%;flex:none;
 .iconbtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent)}
 .iconbtn[aria-pressed="true"] svg{color:#fff}
 /* grand écran */
-.far{position:fixed;inset:0;z-index:15;background:var(--night);display:flex;flex-direction:column;gap:10px;
-  padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.far{position:fixed;inset:0;z-index:15;background:var(--night);display:flex;flex-direction:column;gap:8px;
+  padding:calc(8px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
 .far[hidden]{display:none}
-.farTop{display:flex;align-items:flex-start;min-height:44px;padding-right:34vw}
-.farTop .who{font-size:clamp(1.3rem,5vw,2.2rem);padding:6px 30px 6px 16px;margin-left:-16px;max-width:100%}
-.farMain{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;justify-content:center}
-.farScore{text-align:center}
-.farBig{font-family:var(--display);font-style:italic;font-weight:800;line-height:.82;font-size:min(56vw,40vh);color:var(--cream);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.farBig.bust{color:var(--red)}
-.farBig.long{font-size:min(42vw,32vh)}
-.farTs{font-size:clamp(1rem,4.4vw,1.6rem);color:var(--muted);margin-top:6px}
+/* boutons en haut : le bas de l'écran est caché par la main ou le support */
+.farBar{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px;flex:none}
+.farBar .btn{padding:11px 6px}
+.farTop{display:flex;align-items:center;gap:12px;min-height:calc(31vw * .75 - 4px);padding-right:calc(31vw + 8px);flex:none}
+.farTop .who{font-size:clamp(1.3rem,5.6vw,2.4rem);padding:6px 30px 6px 16px;margin-left:-12px;max-width:100%}
+.farTs{font-size:clamp(.95rem,4vw,1.4rem);color:var(--muted);white-space:nowrap}
 .farTs b{font-family:var(--display);font-style:italic;font-weight:800;color:var(--accent);font-size:1.5em;margin-right:6px}
-.farSide{display:flex;flex-direction:column;gap:10px}
-.farCo{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;min-height:0}
+.farMain{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.farScore{text-align:center;flex:none}
+.farBig{font-family:var(--display);font-style:italic;font-weight:800;line-height:.82;font-size:min(42vw,22vh);color:var(--cream);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.farBig.bust{color:var(--red)}
+.farBig.long{font-size:min(32vw,17vh)}
+body.cricket .farScore{display:none}
+body.cricket .farMain{flex:none}
+body.cricket .farTable{flex:1}
+.farCo{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;flex:none}
 .farCo:empty{display:none}
-.farCo .t{font-family:var(--display);font-style:italic;font-weight:800;font-size:clamp(1.6rem,8vw,2.8rem);line-height:1;padding:6px 18px;background:rgba(255,255,255,.08);color:var(--cream);clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.farCo .t{font-family:var(--display);font-style:italic;font-weight:800;font-size:clamp(1.5rem,7vw,2.6rem);line-height:1;padding:5px 16px;background:rgba(255,255,255,.08);color:var(--cream);clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
 .farCo .t.d{background:rgba(30,158,85,.22);color:var(--green2)}
 .farCo .t.tr{background:rgba(227,36,43,.22);color:#FF7A8A}
-.farDarts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.farDarts .dart{min-height:clamp(70px,14vh,130px)}
-.farDarts .dart .l{font-size:clamp(2rem,10vw,3.6rem)}
+.farDarts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:none}
+.farDarts .dart{min-height:clamp(64px,10vh,120px)}
+.farDarts .dart .l{font-size:clamp(1.9rem,9vw,3.4rem)}
 .farDarts .dart .v{font-size:.95rem}
 .farDarts .dart:not(.filled) .v{font-size:2rem}
-.farMsg{text-align:center;font-weight:700;font-size:clamp(1rem,4.4vw,1.5rem);min-height:1.3em;color:var(--cream)}
+.farMsg{text-align:center;font-weight:700;font-size:clamp(.95rem,4vw,1.4rem);min-height:1.3em;color:var(--cream);flex:none}
 .farMsg.red{color:var(--red)}.farMsg.green{color:var(--green2)}
-.farOthers{display:flex;justify-content:center;gap:8px 18px;flex-wrap:wrap;font-size:clamp(1rem,4vw,1.4rem);color:var(--muted)}
-.farOthers b{font-family:var(--display);font-style:italic;font-weight:800;color:var(--cream);margin-left:6px;font-size:1.3em}
-.farCrk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-.farCrk div{background:rgba(255,255,255,.04);border-radius:8px;text-align:center;padding:6px 0}
-.farCrk div b{display:block;font-family:var(--display);font-style:italic;font-weight:800;font-size:clamp(1.2rem,5vw,1.8rem);color:var(--cream)}
-.farCrk div.dead{opacity:.35}
-.farCrk svg{width:clamp(22px,7vw,36px);height:clamp(22px,7vw,36px);fill:none;stroke:var(--cream);stroke-width:2.4;stroke-linecap:round}
-.farBar{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px}
-.farBar .btn{padding:14px 6px}
-/* la caméra reste allumée en vignette (la détection continue) */
-body.farOn .stage{position:fixed;z-index:16;top:calc(10px + env(safe-area-inset-top,0px));right:12px;width:31vw;height:calc(31vw * .75);min-height:0}
+/* le tableau : tous les joueurs, lisible de loin */
+.farTable{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;justify-content:flex-start;overflow:hidden}
+.farRow{flex:1 1 0;max-height:16vh;min-height:0;display:flex;align-items:center;gap:12px;background:var(--deck);padding:0 16px 0 20px;clip-path:polygon(var(--slant) 0,100% 0,calc(100% - var(--slant)) 100%,0 100%)}
+.farRow .nm{flex:1;min-width:0;font-weight:700;font-size:clamp(1.1rem,5vw,2.2rem);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+.farRow .av{font-size:clamp(.8rem,3vw,1.1rem);color:var(--faint);white-space:nowrap}
+.farRow .sc{font-family:var(--display);font-style:italic;font-weight:800;font-size:clamp(2rem,10vw,4.6rem);line-height:1;color:var(--cream);font-variant-numeric:tabular-nums}
+.farRow.me{background:linear-gradient(100deg,rgba(227,36,43,.30),var(--deck2))}
+.farRow.me .nm{color:#fff}
+.farRow.done .sc{color:var(--green2)}
+/* cricket : le tableau complet des marques, en grand */
+.farTable .cboard{flex:1;min-height:0;gap:4px 6px;grid-template-rows:auto repeat(7,minmax(0,1fr));align-items:stretch}
+.farTable .cboard .h{font-size:clamp(.9rem,3.6vw,1.5rem);display:flex;flex-direction:column;justify-content:flex-end}
+.farTable .cboard .h b{font-size:clamp(1.4rem,6vw,2.8rem)}
+.farTable .cboard .t{font-size:clamp(1.4rem,6vw,2.8rem);display:flex;align-items:center;justify-content:center}
+.farTable .cboard .c{height:auto!important;min-height:0}
+.farTable .cboard .c svg{width:min(9vw,7vh,64px);height:min(9vw,7vh,64px)}
+body.farOn .stage{position:fixed;z-index:16;top:calc(8px + 44px + 8px + env(safe-area-inset-top,0px));right:12px;width:31vw;height:calc(31vw * .75);min-height:0}
 body.farOn .stage .tools,body.farOn .calibbar,body.farOn .camgear,body.farOn .recbtn,body.farOn .pill{display:none!important}
 body.farOn .cam{border-radius:12px}
 body.farOn:not(.camlive) .stage{display:none}
+body.farOn:not(.camlive) .farTop{padding-right:0;min-height:0}
 @media (orientation:landscape){
-  .farTop{padding-right:26vw}
-  .farMain{flex-direction:row;align-items:center;gap:22px}
-  .farScore{flex:1.1}
-  .farBig{font-size:min(30vw,56vh)}
-  .farBig.long{font-size:min(23vw,44vh)}
-  .farSide{flex:1}
-  body.farOn .stage{width:24vw;height:calc(24vw * .75)}
+  .far{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"bar tab" "top tab" "main tab";gap:8px 18px}
+  .far[hidden]{display:none}
+  .farBar{grid-area:bar}
+  .farTop{grid-area:top;min-height:0;padding-right:0}
+  .farMain{grid-area:main;justify-content:center}
+  .farTable{grid-area:tab;padding-top:calc(24vw * .75 + 8px)}
+  .farBig{font-size:min(26vw,36vh)}
+  .farBig.long{font-size:min(20vw,28vh)}
+  .farRow{max-height:18vh}
+  .farTable .cboard .c svg{width:min(5vw,8vh,60px);height:min(5vw,8vh,60px)}
+  body.farOn .stage{top:calc(8px + env(safe-area-inset-top,0px));width:24vw;height:calc(24vw * .75)}
+  body.farOn:not(.camlive) .farTable{padding-top:0}
+  body.cricket .farMain{justify-content:flex-start}
+}
 }
 /* statistiques */
 .statbody{display:flex;flex-direction:column;gap:10px}
@@ -158,8 +177,10 @@ body.farOn:not(.camlive) .stage{display:none}
 .camwrap{display:flex;justify-content:center}
 .cam{position:relative;background:#050505;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/3;
   width:min(100%,calc(46svh * var(--ar,1.3333)));box-shadow:0 0 0 1px var(--line),0 18px 40px -20px #000}
-.cam canvas{display:block;width:100%;height:100%;touch-action:none}
-.cam video{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.cam canvas{position:relative;display:block;width:100%;height:100%;touch-action:none}
+/* l'aperçu est la vidéo elle-même (affichée par la carte graphique, à la cadence de la caméra) ; le canvas au-dessus ne porte que les repères */
+.cam video{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;opacity:0;max-width:none;object-fit:fill}
+body.camlive .cam video{opacity:1}
 .camoff{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:14px;
   background:radial-gradient(circle at 50% 38%,rgba(227,36,43,.13) 0%,transparent 45%),radial-gradient(circle at 50% 42%,#1D1B19 0%,#050505 72%)}
 .camoff .target{flex:none;width:clamp(44px,12svh,80px);height:clamp(44px,12svh,80px);border-radius:50%;margin-bottom:2px;
@@ -218,6 +239,9 @@ body.farOn:not(.camlive) .stage{display:none}
   background:repeating-conic-gradient(from -9deg,var(--cream) 0 18deg,transparent 18deg 36deg);
   -webkit-mask:radial-gradient(circle,transparent 0 22%,#000 23% 100%);mask:radial-gradient(circle,transparent 0 22%,#000 23% 100%)}
 .turn>*{position:relative}
+/* tout ce qu'on touche est en haut : fléchettes et boutons juste sous le score, le tableau ensuite */
+.turnhead{order:0}.darts{order:1}.actions{order:2}.msg{order:3}.co{order:4}.cboard{order:5}.hint{order:6}
+.board>.turn{order:0}.board>.players{order:1}
 .turnhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .who{display:inline-block;margin-left:-14px;background:var(--accent);color:#fff;font-family:var(--display);font-style:italic;font-weight:800;font-size:1.05rem;letter-spacing:.02em;
   padding:5px 24px 5px 14px;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%);max-width:calc(100% + 14px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -339,6 +363,20 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .keys2{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .keys2 button{border:1px solid var(--line);background:var(--night);border-radius:var(--r-sm);padding:12px 0;font-weight:600}
 .keys2 .del{color:var(--red)}
+/* corrections : en haut de l'écran (le bas est caché par la main ou le support) */
+.sheet.top{align-items:flex-start}
+.sheet.top .panel{border-radius:0 0 24px 24px;border-top:none;border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top,0px)) 16px 14px}
+.sheet.top .panel::before{display:none}
+@media (prefers-reduced-motion:no-preference){.sheet.top.show .panel{animation:down .2s ease-out}@keyframes down{from{transform:translateY(-24px);opacity:.4}to{transform:none;opacity:1}}}
+.khead{display:flex;align-items:center;gap:10px}.khead h2{flex:1;min-width:0;font-size:1.35rem!important}
+.kx{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--night);color:var(--cream);font-size:1.6rem;line-height:1}
+#keySheet .panel{gap:8px}
+#keySheet #keyClose{display:none}
+#keySheet.crk .keys{grid-template-columns:repeat(6,1fr)}
+#keySheet.crk .keys button{padding:16px 0;font-size:1.8rem}
+#keySheet.crk .keys2{grid-template-columns:repeat(3,1fr)}
+#keySheet .keys2 .passk{color:var(--cream);background:rgba(255,255,255,.08)}
+.dart.pass .l{color:var(--muted);font-size:1.35rem}.farDarts .dart.pass .l{font-size:clamp(1.3rem,6vw,2.3rem)}.dart.pass::after{background:var(--faint)}
 .win{text-align:center;align-items:stretch}
 .win .big{font-size:3.8rem;color:var(--accent);text-shadow:0 0 40px rgba(227,36,43,.3)}
 .win p{color:var(--muted)}
@@ -391,6 +429,9 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   .hint{display:none}
   .msg{min-height:1.3em;font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .panel{max-width:min(720px,100%);max-height:96dvh;border-radius:20px 20px 0 0;padding-top:6px;gap:9px}
+  .sheet.top .panel{border-radius:0 0 20px 20px;padding-top:calc(6px + env(safe-area-inset-top,0px))}
+  #keySheet.crk .keys{grid-template-columns:repeat(6,1fr)}
+  #keySheet.crk .keys button{padding:12px 0;font-size:1.5rem}
   .panel::before{display:none}
   .panel h2{font-size:1.4rem}
   .keys{grid-template-columns:repeat(10,1fr)}
@@ -398,7 +439,15 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   .keys2 button{padding:9px 0}
 }
 @media (orientation:landscape) and (min-width:560px){
+  /* en-tête de la colonne de droite : il doit tenir dans sa largeur (sinon toute la page dépassait de l'écran) */
+  .top{min-width:0}
+  .topbtns{gap:5px;flex:none}
+  .iconbtn.sq{width:36px;height:36px}
+  #openSettings{font-size:0;gap:0;padding:0;width:36px;height:36px;justify-content:center}
+  #openSettings svg{width:18px;height:18px}
+  h1{min-width:0;overflow:hidden}
   .camgear{display:none}
+  .actions{gap:6px}.actions .btn{font-size:.9rem;padding-left:4px;padding-right:4px}.actions .btn .ico{margin-right:3px}
   body.cricket .players{display:none}
   body.cricket .turnhead{align-items:center}
   body.cricket .big{display:none}
@@ -427,7 +476,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .pill{max-width:calc(100% - 160px)}
 @media not all and (orientation:landscape) and (min-width:560px){
   html,body{height:100%;overflow:hidden}
-  .app{height:100%;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));grid-template-rows:auto minmax(0,1fr) auto;padding-top:8px;padding-bottom:10px;gap:8px}
+  .app{height:100%;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));grid-template-areas:"top" "board" "stage";grid-template-rows:auto auto minmax(0,1fr);padding-top:8px;padding-bottom:10px;gap:8px}
   .stage{min-height:0;height:100%;gap:6px}
   .camwrap{flex:1;min-height:0;container-type:size;align-items:center}
   .cam{width:100%;height:100%;aspect-ratio:auto}
@@ -453,6 +502,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   body.cricket .cboard .c svg{width:clamp(13px,2.5vh,20px);height:clamp(13px,2.5vh,20px)}
   body.cricket .cboard .t{font-size:clamp(.85rem,2.4vh,1.15rem);padding:1px 0}
 }
+@media (orientation:landscape) and (min-width:560px) and (max-width:900px){h1 .ttl{display:none}}
 @media (orientation:landscape) and (min-width:560px) and (max-height:430px){
   .camtools button{padding:5px 11px;font-size:.8rem}
   .co .t{font-size:1rem}
@@ -476,8 +526,8 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   <section class="stage" aria-label="Caméra">
     <div class="camwrap">
       <div class="cam" id="cam">
-        <canvas id="view" width="640" height="480" aria-label="Vue caméra de la cible"></canvas>
         <video id="video" playsinline muted></video>
+        <canvas id="view" width="640" height="480" aria-label="Vue caméra de la cible"></canvas>
         <div class="camoff" id="camoff">
           <div class="target" aria-hidden="true"></div>
           <button class="btn primary" id="startCam">Activer la caméra</button>
@@ -539,29 +589,27 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 
 <!-- grand écran : lisible à 2-3 m pendant le jeu -->
 <div class="far" id="far" hidden>
-  <div class="farTop"><div class="who" id="farWho"></div></div>
-  <div class="farMain">
-    <div class="farScore"><div class="farBig" id="farBig"></div><div class="farTs" id="farTs"></div></div>
-    <div class="farSide">
-      <div class="farCo" id="farCo"></div>
-      <div class="farDarts" id="farDarts"></div>
-      <div class="farMsg" id="farMsg"></div>
-      <div class="farOthers" id="farOthers"></div>
-    </div>
-  </div>
   <div class="farBar">
     <button class="btn" id="farExit">Écran normal</button>
     <button class="btn" id="farUndo">Annuler</button>
     <button class="btn primary" id="farNext">Tour suivant</button>
   </div>
+  <div class="farTop"><div class="who" id="farWho"></div><div class="farTs" id="farTs"></div></div>
+  <div class="farMain">
+    <div class="farScore"><div class="farBig" id="farBig"></div></div>
+    <div class="farDarts" id="farDarts"></div>
+    <div class="farCo" id="farCo"></div>
+    <div class="farMsg" id="farMsg"></div>
+  </div>
+  <div class="farTable" id="farTable" aria-label="Tableau des scores"></div>
 </div>
 
 <div class="toast" id="toast" role="status" hidden><span id="toastTxt"></span><button class="btn primary" id="toastBtn" hidden></button><button class="tx" id="toastX" aria-label="Fermer">×</button></div>
 
 <!-- keypad -->
-<div class="sheet" id="keySheet" role="dialog" aria-modal="true" aria-labelledby="keyTitle">
+<div class="sheet top" id="keySheet" role="dialog" aria-modal="true" aria-labelledby="keyTitle">
   <div class="panel">
-    <h2 id="keyTitle">Fléchette</h2>
+    <div class="khead"><h2 id="keyTitle">Fléchette</h2><button class="kx" id="keyX" aria-label="Fermer">×</button></div>
     <div class="seg" id="multSeg">
       <button data-m="1" aria-pressed="true">Simple</button>
       <button data-m="2" aria-pressed="false">Double</button>
@@ -572,6 +620,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
       <button data-special="25">25</button>
       <button data-special="50">Bull 50</button>
       <button data-special="0">Raté</button>
+      <button data-special="pass" class="passk" hidden>Passe</button>
       <button class="del" id="delDart">Supprimer</button>
     </div>
     <button class="btn" id="keyClose">Fermer</button>
@@ -579,7 +628,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 </div>
 
 <!-- score edit -->
-<div class="sheet" id="scoreSheet" role="dialog" aria-modal="true" aria-labelledby="scoreTitle">
+<div class="sheet top" id="scoreSheet" role="dialog" aria-modal="true" aria-labelledby="scoreTitle">
   <div class="panel">
     <h2 id="scoreTitle">Modifier le total</h2>
     <div class="field"><label for="scoreInput" id="scoreLabel">Score</label><input type="number" id="scoreInput" inputmode="numeric" min="0" max="9999"></div>
@@ -611,6 +660,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
     <details class="more">
       <summary>Détection et diagnostic</summary>
       <p class="lab small" id="camRes">Caméra : pas encore activée</p>
+      <p class="lab small">Cadence reçue : <b id="camFps">—</b> · analyse : <b id="detMs">—</b></p>
       <p class="lab small" id="viewInfo"></p>
       <div class="field"><label for="sens">Sensibilité <span id="sensVal"></span></label><input type="range" id="sens" min="1" max="10" step="1">
         <span class="lab small">Plus haut : les fléchettes fines ou lointaines sont mieux vues, mais une ombre peut compter. Plus bas : l'inverse.</span></div>
@@ -679,7 +729,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 (function(){
 "use strict";
 const $=id=>document.getElementById(id);
-const VER="v40";
+const VER="v41";
 /* ---------- langues : français par défaut à chaque démarrage, anglais ou espagnol au choix ---------- */
 // Le choix vaut tant que l'appli est ouverte ; à la fermeture complète, elle repart en français.
 let LANG="fr";try{const l=sessionStorage.getItem("fl_lang");if(l==="en"||l==="es")LANG=l}catch(e){}
@@ -696,7 +746,7 @@ const I18N={
 "Ajuster à la main":["Adjust by hand","Ajustar a mano"],"Voir la détection":["Show detection","Ver la detección"],"Quitter la démo":["Exit demo","Salir de la demo"],
 "+ Fléchette":["+ Dart","+ Dardo"],"Tour suivant":["Next turn","Siguiente turno"],
 "Touche une fléchette pour corriger son score, ou un joueur pour modifier son total.":["Tap a dart to fix its score, or a player to edit their total.","Toca un dardo para corregir su puntuación, o un jugador para cambiar su total."],
-"Simple":["Single","Simple"],"Double":["Double","Doble"],"Triple":["Treble","Triple"],"Bull 50":["Bull 50","Diana 50"],"Raté":["Miss","Fallo"],
+"Simple":["Single","Simple"],"Double":["Double","Doble"],"Triple":["Treble","Triple"],"Bull 50":["Bull 50","Diana 50"],"Raté":["Miss","Fallo"],"Cadence reçue :":["Frame rate:","Fotogramas:"],"analyse :":["analysis:","análisis:"],"Passe":["No score","Nada"],"aucune marque":["no mark","ninguna marca"],
 "Supprimer":["Delete","Eliminar"],"Fermer":["Close","Cerrar"],"Modifier le total":["Edit total","Modificar total"],"Score":["Score","Puntuación"],"Enregistrer":["Save","Guardar"],
 "Jeu":["Game type","Juego"],"Libre":["Free","Libre"],"Cricket":["Cricket","Cricket"],
 "Sortie (comment on termine la partie)":["Checkout (how the game ends)","Salida (cómo se termina la partida)"],
@@ -801,7 +851,7 @@ const I18P=[
 [/^La mise à jour a échoué : (.+)$/,"Update failed: $1","La actualización ha fallado: $1"],
 [/^Touche « Nouvelle partie » pour jouer à (\d+)$/,"Tap “New game” to play with $1","Toca «Nueva partida» para jugar con $1"],
 [/^Impossible d'ouvrir la caméra \((.+)\)\. Le comptage manuel reste disponible\.$/,"Cannot open the camera ($1). Manual scoring is still available.","No se puede abrir la cámara ($1). El conteo manual sigue disponible."],
-[/^Vidéo prête \(([\d.]+) Mo\)$/,"Video ready ($1 MB)","Vídeo listo ($1 MB)"],[/^Enregistrement vidéo impossible : (.+)$/,"Video recording failed: $1","No se puede grabar vídeo: $1"],
+[/^Caméra passée en (\d+)p pour rester fluide$/,"Camera switched to $1p to stay smooth","Cámara cambiada a $1p para ir fluida"],[/^Vidéo prête \(([\d.]+) Mo\)$/,"Video ready ($1 MB)","Vídeo listo ($1 MB)"],[/^Enregistrement vidéo impossible : (.+)$/,"Video recording failed: $1","No se puede grabar vídeo: $1"],
 [/^Partage impossible : (.+)$/,"Sharing failed: $1","No se puede compartir: $1"],[/^Nom du joueur (\d+)$/,"Player $1 name","Nombre del jugador $1"],
 [/^Monter (.+)$/,"Move $1 up","Subir a $1"],[/^Supprimer (.+) des personnes enregistrées \?$/,"Delete $1 from saved people?","¿Eliminar a $1 de las personas guardadas?"],[/^Supprimer (.+)$/,"Delete $1","Eliminar $1"],
 [/^Moyenne par partie \((\d+) dernières\)$/,"Average per game (last $1)","Media por partida (últimas $1)"],
@@ -875,6 +925,7 @@ const voice={v:null,en:false,ok:"speechSynthesis" in window,primed:false,
     if(NATIVE&&settings.voice){this.nsay(fr,cut);return}if(!this.ok||!settings.voice)return;try{if(!this.v)this.pick();if(cut)speechSynthesis.cancel();
     const u=new SpeechSynthesisUtterance(this.en?(en||fr):fr);const c=voices.chosen();if(c&&c.v){u.voice=c.v;u.lang=c.v.lang}else if(this.v){u.voice=this.v;u.lang=this.v.lang}else u.lang="fr-FR";u.rate=vRate();u.pitch=vPitch();speechSynthesis.speak(u)}catch(e){}},
   dart(d){
+    if(isPass(d))return["Passe","No score"];
     if(d.num===0)return d.out?["Zéro","Zero"]:["Raté","Miss"];
     if(d.num===25)return d.mult===2?["Bull","Bullseye"]:["25","25"];
     if(d.mult===3)return["Triple "+d.num,"Treble "+d.num];
@@ -943,7 +994,10 @@ function mk(mult,num){
   if(num===25)return{mult:mult>=2?2:1,num:25,value:mult>=2?50:25};
   return{mult,num,value:mult*num};
 }
-function lab(d){if(d.num===0)return d.out?"0":"Raté";if(d.num===25)return d.mult===2?"Bull":"25";return(d.mult===3?"T":d.mult===2?"D":"")+d.num}
+// au cricket, un numéro qui ne compte pas (1 à 14) est une « passe » : inutile d'afficher ou d'annoncer le numéro
+function isPass(d){return!!(d&&isCricket()&&(d.pass||(d.num&&!CRK.includes(d.num))))}
+function dlab(d){return isPass(d)?"Passe":lab(d)}
+function lab(d){if(d.pass)return"Passe";if(d.num===0)return d.out?"0":"Raté";if(d.num===25)return d.mult===2?"Bull":"25";return(d.mult===3?"T":d.mult===2?"D":"")+d.num}
 function evalCricket(){
   const ps=game.players.map(p=>({score:p.score,marks:Object.assign({},p.marks)})),me=ps[game.cur],gained={};
   let sum=0,won=false;
@@ -1184,7 +1238,7 @@ function swapAlt(i){const d=game.turn[i];if(!d||!d.alt)return;
   const n=Object.assign(mk(d.alt.mult,d.alt.num),d.alt.out?{out:true}:{},{auto:d.auto,pt:d.pt,b:d.b,pp:d.pp,tl:d.tl,bp:d.bp,alt:{mult:d.mult,num:d.num,value:d.value,out:d.out},altD:d.altD,swapped:!d.swapped});
   if(det.pixOf&&det.pixOf.has(d))det.pixOf.set(n,det.pixOf.get(d));
   if(n.swapped)captureErr(d,n);
-  snap();game.turn[i]=n;render();announce(n,true);setMsg("Fléchette "+(i+1)+" : "+lab(n),"")}
+  snap();game.turn[i]=n;render();announce(n,true);setMsg("Fléchette "+(i+1)+" : "+dlab(n),"")}
 function avgTxt(p){const st=p.st;if(!st||!st.d)return"";const v=st.pts/st.d*3;return isCricket()?v.toFixed(1)+" marques/tour":"moy. "+v.toFixed(1)}
 function setMsg(t,c){const m=$("msg");m.textContent=t;m.className="msg"+(c?" "+c:"");const f=$("farMsg");if(f){f.textContent=t;f.className="farMsg"+(c?" "+c:"")}}
 function render(){
@@ -1225,13 +1279,13 @@ function render(){
     b.className="dart"+(d?" filled m"+(d.num===0?0:d.mult):"");
     if(d){
       b.innerHTML='<span class="l"></span><span class="v"></span><span class="tag"></span>';
-      b.querySelector(".l").textContent=lab(d);
-      b.querySelector(".v").textContent=isCricket()?(CRK.includes(d.num)?d.mult+(d.mult>1?" marques":" marque"):"hors cricket"):d.value+" pts";
+      b.querySelector(".l").textContent=dlab(d);if(isPass(d))b.classList.add("pass");
+      b.querySelector(".v").textContent=isCricket()?(CRK.includes(d.num)?d.mult+(d.mult>1?" marques":" marque"):isPass(d)?"aucune marque":""):d.value+" pts";
       b.querySelector(".tag").textContent=d.auto?"auto":"manuel";
-      b.setAttribute("aria-label","Fléchette "+(i+1)+" : "+lab(d)+", modifier");
+      b.setAttribute("aria-label","Fléchette "+(i+1)+" : "+dlab(d)+", modifier");
       b.onclick=()=>openKeys(i);
-      if(d.alt){b.classList.add("doubt");const c=document.createElement("span");c.className="alt";c.setAttribute("role","button");c.tabIndex=0;
-        c.textContent="ou "+lab(d.alt);c.setAttribute("aria-label","Remplacer par "+lab(d.alt));
+      if(d.alt&&!(isPass(d)&&isPass(d.alt))){b.classList.add("doubt");const c=document.createElement("span");c.className="alt";c.setAttribute("role","button");c.tabIndex=0;
+        c.textContent="ou "+dlab(d.alt);c.setAttribute("aria-label","Remplacer par "+dlab(d.alt));
         c.onclick=ev=>{ev.stopPropagation();swapAlt(i)};c.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();ev.stopPropagation();swapAlt(i)}};b.append(c)}
     }else{
       const nxt=i===game.turn.length&&!locked();
@@ -1252,18 +1306,20 @@ function renderFar(e){
   const p=game.players[game.cur];$("farWho").textContent=p.name;
   const big=$("farBig");big.textContent=e.bust?game.turnStart:e.rem;big.className="farBig"+(e.bust?" bust":"")+(String(big.textContent).length>3?" long":"");
   $("farTs").innerHTML="";const b=document.createElement("b");b.textContent=e.bust?"Bust":e.sum;$("farTs").append(b,isCricket()?"points ce tour":"ce tour");
-  // finish conseillé, ou marques au cricket
-  const co=$("farCo");co.innerHTML="";co.className="farCo";
-  if(isCricket()){co.className="farCrk";for(const num of CRK){const m=Math.min(3,e.ps[game.cur].marks[num]),dead=e.ps.every(q=>q.marks[num]>=3);
-      const c=document.createElement("div");if(dead)c.className="dead";const n=document.createElement("b");n.textContent=num===25?"B":num;c.append(n);
-      if(m){const sv=document.createElementNS("http://www.w3.org/2000/svg","svg");sv.setAttribute("viewBox","0 0 24 24");sv.innerHTML=MARK[m];c.append(sv)}co.append(c)}}
-  else $("co").querySelectorAll(".t").forEach(t=>co.append(t.cloneNode(true)));
+  // finish conseillé
+  const co=$("farCo");co.innerHTML="";if(!isCricket())$("co").querySelectorAll(".t").forEach(t=>co.append(t.cloneNode(true)));
   // fléchettes : mêmes boutons que l'écran normal (correction d'une touche)
   const fd=$("farDarts");fd.innerHTML="";[...$("darts").children].forEach((x,i)=>{const c=x.cloneNode(true);c.onclick=x.onclick;
     const a=c.querySelector(".alt"),a0=x.querySelector(".alt");if(a&&a0){a.onclick=a0.onclick;a.onkeydown=a0.onkeydown}fd.append(c)});
   const m=$("msg"),fm=$("farMsg");fm.textContent=m.textContent;fm.className="farMsg"+(m.classList.contains("red")?" red":m.classList.contains("green")?" green":"");
-  const o=$("farOthers");o.innerHTML="";game.players.forEach((q,i)=>{if(i===game.cur)return;const s=document.createElement("span");s.textContent=q.name;
-    const v=document.createElement("b");v.textContent=isCricket()?e.ps[i].score:q.score;s.append(v);o.append(s)});
+  // le tableau : cricket = toutes les marques de tous les joueurs ; sinon = tous les joueurs et leur score, en grand
+  const T=$("farTable");T.innerHTML="";
+  if(isCricket()){const cb=$("cboard").cloneNode(true);cb.removeAttribute("id");cb.hidden=false;T.append(cb)}
+  else game.players.forEach((q,i)=>{const r=document.createElement("div");r.className="farRow"+(i===game.cur?" me":"")+((game.fin||[]).includes(i)?" done":"");
+    const n=document.createElement("span");n.className="nm";n.textContent=q.name;
+    const a=document.createElement("span");a.className="av";const pk=(game.fin||[]).indexOf(i);a.textContent=pk>=0?placeTxt(pk+1):avgTxt(q);
+    const v=document.createElement("span");v.className="sc";v.textContent=i===game.cur?(e.bust?game.turnStart:e.rem):q.score;
+    r.append(n,a,v);r.onclick=()=>openScoreEdit(i);T.append(r)});
   $("farUndo").disabled=!undoStack.length;$("farNext").disabled=game.over;
 }
 function setFar(on){settings.far=!!on;save("fl_settings",settings);render();if(on)setMsg("Grand écran : touche « Écran normal » pour revenir","")}
@@ -1315,12 +1371,15 @@ if(NATIVE)try{NATIVE.Plugins.App.addListener("backButton",()=>{
 let keyIdx=0,keyMult=1;
 (function(){const k=$("numKeys");for(let n=1;n<=20;n++){const b=document.createElement("button");b.textContent=n;b.onclick=()=>pick(keyMult,n);k.append(b)}})();
 $("multSeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{keyMult=+b.dataset.m;$("multSeg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
-document.querySelectorAll("[data-special]").forEach(b=>b.onclick=()=>{const v=+b.dataset.special;pick(v===50?2:1,v===0?0:25)});
+document.querySelectorAll("[data-special]").forEach(b=>b.onclick=()=>{if(b.dataset.special==="pass"){pick(1,0,true);return}const v=+b.dataset.special;pick(v===50?2:1,v===0?0:25)});
+$("keyX").onclick=()=>hideSheet("keySheet");
 function openKeys(i){
   keyIdx=i;keyMult=1;
   $("multSeg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.m==="1"));
-  $("keyTitle").textContent=i<game.turn.length?"Fléchette "+(i+1)+" : "+lab(game.turn[i])+", corriger en…":"Ajouter la fléchette "+(i+1);
+  $("keyTitle").textContent=i<game.turn.length?"Fléchette "+(i+1)+" : "+dlab(game.turn[i])+", corriger en…":"Ajouter la fléchette "+(i+1);
   $("delDart").hidden=!(i<game.turn.length);
+  // cricket : seuls 15 à 20 et le bull comptent ; les autres numéros deviennent une seule touche « Passe »
+  const ck=isCricket();$("keySheet").classList.toggle("crk",ck);$("numKeys").querySelectorAll("button").forEach(b=>b.hidden=ck&&+b.textContent<15);$("keySheet").querySelector(".passk").hidden=!ck;
   showSheet("keySheet");
 }
 const errLog=[],diagLog=[];
@@ -1360,11 +1419,11 @@ async function shareFiles(files,title){
   for(const f of files){const u=URL.createObjectURL(f),a=document.createElement("a");a.href=u;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
 }
 updErr();
-function pick(mult,num){
-  const d=mk(mult,num);d.auto=false;
+function pick(mult,num,pass){
+  const d=mk(mult,num);d.auto=false;if(pass)d.pass=true;
   if(keyIdx<game.turn.length&&game.turn[keyIdx].auto&&lab(game.turn[keyIdx])!==lab(d))captureErr(game.turn[keyIdx],d);
   if(keyIdx<game.turn.length){snap();const o=game.turn[keyIdx];d.pt=o.pt;d.b=o.b;d.pp=o.pp;d.tl=o.tl;d.bp=o.bp;if(det.pixOf&&det.pixOf.has(o))det.pixOf.set(d,det.pixOf.get(o));
-    game.turn[keyIdx]=d;render();announce(d,true);setMsg("Fléchette corrigée : "+lab(d),"")}
+    game.turn[keyIdx]=d;render();announce(d,true);setMsg("Fléchette corrigée : "+dlab(d),"")}
   else addDart(d);
   hideSheet("keySheet");
   const e=evalTurn();if(e.bust)setMsg("Bust ! Le score revient à "+game.turnStart,"red");
@@ -1764,16 +1823,33 @@ function b2f(bx,by){const[x,y]=applyH(Hi,bx,by);return c2f(x,y)}       // board 
 
 // caméra : la plus haute résolution possible (jusqu'à 4K). Le zoom se fait ensuite dans l'appli, sur cette image
 // détaillée : bien plus net que le zoom de la caméra, qui agrandit une petite image.
-async function openCam(){
-  const tries=[{width:{ideal:3840},height:{ideal:2160}},{width:{ideal:2560},height:{ideal:1440}},{width:{ideal:1920},height:{ideal:1080}}];
-  let last=null;
-  for(const t of tries){try{return await navigator.mediaDevices.getUserMedia({audio:false,video:Object.assign({facingMode:{ideal:"environment"},frameRate:{ideal:30}},t)})}
+// cadence : au moins 24 images/s demandées (sinon, dans une pièce peu éclairée, certains téléphones descendent très bas) ;
+// si la caméra ne suit pas en 4K, on repasse automatiquement en 1440p puis 1080p (voir fpsWatch)
+const CAM_TRIES=[{width:{ideal:3840},height:{ideal:2160}},{width:{ideal:2560},height:{ideal:1440}},{width:{ideal:1920},height:{ideal:1080}}];
+let camLevel=0;
+async function openCam(level){
+  let last=null;const from=level==null?camLevel:level;
+  for(let k=from;k<CAM_TRIES.length;k++)for(const fr of [{ideal:30,min:24},{ideal:30}]){
+    try{const s=await navigator.mediaDevices.getUserMedia({audio:false,video:Object.assign({facingMode:{ideal:"environment"},frameRate:fr},CAM_TRIES[k])});camLevel=k;s.__cam=true;return s}
     catch(e){last=e;if(e&&e.name==="NotAllowedError")throw e}}
   throw last}
+// images réellement reçues de la caméra (et non affichées par l'appli) : mesure honnête de la cadence
+const fpsWatch={n:0,t0:0,fps:0,low:0,on:false,
+  // compte les images présentées (metadata.presentedFrames), pas les rappels : quand l'appli est occupée, les rappels sont espacés mais la vidéo, elle, défile
+  start(){if(this.on||!video.requestVideoFrameCallback)return;this.on=true;this.p0=null;this.t0=performance.now();const cb=(_,m)=>{const now=performance.now(),pf=m&&m.presentedFrames!=null?m.presentedFrames:null;
+      if(pf==null||this.p0==null||pf<this.p0){this.p0=pf;this.t0=now}
+      else if(now-this.t0>=2000){this.fps=Math.round((pf-this.p0)*1000/(now-this.t0));this.p0=pf;this.t0=now;this.check()}
+      if(this.on)video.requestVideoFrameCallback(cb)};video.requestVideoFrameCallback(cb)},
+  stop(){this.on=false},
+  async check(){const el=$("camFps");if(el)el.textContent=this.fps+" images/s";const dm=$("detMs");if(dm&&det.stepMs)dm.textContent=Math.round(det.stepMs)+" ms";if(demo||!track||!stream||!stream.__cam)return; // seulement la vraie caméra (pas la démo ni le banc d'essai)
+    // trop lent en très haute résolution (plusieurs mesures d'affilée) : on baisse d'un cran, la fluidité passe avant
+    if(this.fps>0&&this.fps<15&&camLevel<CAM_TRIES.length-1&&!document.hidden){if(++this.low>=3){this.low=0;const lv=camLevel+1;
+      const prev=camLevel;try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}
+      try{await startStream(await openCam(lv),false);setMsg("Caméra passée en "+Math.min(vw,vh)+"p pour rester fluide","")}catch(e){try{await startStream(await openCam(prev),false)}catch(e2){}}}}else this.low=0}};
 $("startCam").onclick=async()=>{voice.prime();
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){camFail("Ce navigateur ne donne pas accès à la caméra.");return}
   try{
-    const s=await openCam();
+    const s=await openCam(0);
     await startStream(s,false);
   }catch(e){
     camFail(e&&e.name==="NotAllowedError"?"Accès à la caméra refusé. Autorise la caméra pour ce site dans les réglages du navigateur, puis réessaie. Le comptage manuel reste disponible.":"Impossible d'ouvrir la caméra ("+(e&&e.name||"erreur")+"). Le comptage manuel reste disponible.");
@@ -1829,7 +1905,8 @@ async function startStream(s,isDemo){
   video.srcObject=s;await video.play();
   await new Promise(r=>{if(video.videoWidth)r();else video.onloadedmetadata=r});
   vw=video.videoWidth;vh=video.videoHeight;pcx=vw/2;pcy=vh/2;
-  $("camRes").textContent="Caméra : "+Math.max(vw,vh)+" × "+Math.min(vw,vh)+" pixels"+(Math.max(vw,vh)>=3000?" (4K)":"");
+  let fr=0;try{fr=Math.round(track.getSettings().frameRate||0)}catch(e){}
+  $("camRes").textContent="Caméra : "+Math.max(vw,vh)+" × "+Math.min(vw,vh)+" pixels"+(Math.max(vw,vh)>=3000?" (4K)":"")+(fr?" · "+fr+" i/s":"");fpsWatch.start();
   sizeView();
   document.body.classList.add("camlive");$("camoff").hidden=true;$("pill").hidden=false;$("camtools").hidden=false;$("zoomrow").hidden=false;$("toolsBtn").hidden=false;$("recBtn").hidden=false;
   if(isDemo){
@@ -1844,9 +1921,11 @@ async function startStream(s,isDemo){
     autoCal.start();setMsg("Vise la cible : elle est repérée toute seule","");
   }
   try{if(navigator.wakeLock)await navigator.wakeLock.request("screen")}catch(e){}
-  if(!loopOn){loopOn=true;requestAnimationFrame(draw);setInterval(()=>det.step(),100)}
+  if(!loopOn){loopOn=true;requestAnimationFrame(draw);stepLoop()}
 }
 
+// analyse toutes les ~70 ms, mais toujours avec un temps libre après chaque étape : l'écran et les boutons restent fluides même sur un téléphone lent
+function stepLoop(){const t=performance.now();try{det.step()}catch(e){console.warn(e)}const el=performance.now()-t;det.stepMs=det.stepMs?det.stepMs*.9+el*.1:el;setTimeout(stepLoop,Math.max(25,70-el))}
 /* ---------- zoom ---------- */
 function setupZoom(){
   let caps={};try{caps=track.getCapabilities?track.getCapabilities():{}}catch(e){}
@@ -1905,12 +1984,20 @@ function ptrEnd(ev){drag=-1;ptrs.delete(ev.pointerId);if(ptrs.size<2)pinch=null;
 view.addEventListener("pointerup",ptrEnd);view.addEventListener("pointercancel",ptrEnd);
 
 /* ---------- drawing ---------- */
+// la vidéo est placée et agrandie par la carte graphique (transform CSS) : l'aperçu garde toute la cadence de la caméra, même pendant l'analyse
+let vpLast="";
+function placeVideo(c){const el=$("cam"),cw=el.clientWidth;if(!cw||!c.sw)return;const k=cw/c.sw;
+  // la vidéo est dimensionnée à sa taille affichée (pas d'énorme calque 4K réduit), puis seulement décalée
+  const W=(vw*k).toFixed(1),Hh=(vh*k).toFixed(1),sz=W+"x"+Hh,t="translate("+(-c.sx*k).toFixed(1)+"px,"+(-c.sy*k).toFixed(1)+"px)";
+  if(video.dataset.sz!==sz){video.dataset.sz=sz;video.style.width=W+"px";video.style.height=Hh+"px"}
+  if(t!==vpLast){vpLast=t;video.style.transform=t}}
 function polyB(r,n){const out=[];for(let i=0;i<=n;i++){const a=i/n*2*Math.PI;out.push(b2f(r*Math.sin(a),-r*Math.cos(a)))}return out}
 function draw(){
   if(vw){
-    const c=crop(),W=view.width,src=(calibrating&&frozen)?frozen:video;
-    vctx.fillStyle="#050505";vctx.fillRect(0,0,W,view.height);
-    vctx.drawImage(src,c.sx,c.sy,c.sw,c.sh,0,0,W,view.height);
+    const c=crop(),W=view.width;
+    placeVideo(c);
+    vctx.clearRect(0,0,W,view.height);
+    if(calibrating&&frozen)vctx.drawImage(frozen,c.sx,c.sy,c.sw,c.sh,0,0,W,view.height); // réglage à la main : image figée
     if(det.debug&&det.dbg&&!calibrating&&H){
       const[x1,y1]=c2f(det.bx,det.by),[x2,y2]=c2f(det.bx+det.bw,det.by+det.bh);
       vctx.drawImage(det.dbg,x1,y1,x2-x1,y2-y1);
@@ -1937,7 +2024,7 @@ function draw(){
     if(!calibrating&&game){
       game.turn.forEach(d=>{if(!d.pt)return;const[x,y]=c2f(d.pt[0],d.pt[1]);
         vctx.beginPath();vctx.arc(x,y,W/70,0,7);vctx.lineWidth=3;vctx.strokeStyle="#E3242B";vctx.stroke();
-        vctx.fillStyle="#fff";vctx.font="700 "+Math.round(W/34)+"px Barlow,sans-serif";vctx.textAlign="left";vctx.textBaseline="middle";vctx.fillText(lab(d),x+W/50,y);
+        vctx.fillStyle="#fff";vctx.font="700 "+Math.round(W/34)+"px Barlow,sans-serif";vctx.textAlign="left";vctx.textBaseline="middle";vctx.fillText(dlab(d),x+W/50,y);
       });
     }
     if(det.debug&&!calibrating){
@@ -2114,20 +2201,22 @@ const det={
     const mg=sg/g.length,vg=Math.max(1,sg2/g.length-mg*mg);let sl=0,sl2=0,k=0;
     for(let y=1;y<n-1;y++)for(let x=1;x<n-1;x++){const i=y*n+x,l=4*g[i]-g[i-1]-g[i+1]-g[i-n]-g[i+n];sl+=l;sl2+=l*l;k++}
     const vl=sl2/k-(sl/k)**2;return{sharp:Math.round(100*vl/vg),lum:Math.round(mg)}},
-  pushRing(){const F=this.frameF;if(!F||!F.ok)return;this.ringK=((this.ringK||0)+1)%3;this.copyF(F,"ring"+this.ringK);this.ringN=Math.min(3,(this.ringN||0)+1);
+  pushRing(){const F=this.frameF;if(!F||!F.ok)return;this.ringK=((this.ringK||0)+1)%3;this.copyF(F,"ring"+this.ringK);this["ring"+this.ringK].t=performance.now();this.ringN=Math.min(3,(this.ringN||0)+1);
     // moyenne glissante des images calmes (bruit du capteur réduit), calculée par la carte graphique : sert d'image de référence
     const e=this.emaF;if(!this.emaN||!e||e.w!==F.w||e.h!==F.h){this.copyF(F,"emaF");this.emaN=1}
     else{this.emaN++;e.x.globalAlpha=1/Math.min(4,this.emaN);e.x.drawImage(F.c,0,0);e.x.globalAlpha=1}},
   // même chose pour l'image de travail : moyenne des 3 dernières images quand tout est calme (le grain de la caméra ne passe plus pour une fléchette)
-  pushLR(cur){const R=this.lrR||(this.lrR=[]);if(R.length&&R[0].length!==cur.length)R.length=0;R.unshift(cur);if(R.length>3)R.length=3;
+  pushLR(cur){const R=this.lrR||(this.lrR=[]);if(R.length&&R[0].length!==cur.length)R.length=0;R.unshift(cur);if(R.length>3)R.length=3;cur.t=performance.now();
     const Hs=this.lrH||(this.lrH=[]),now=performance.now();if(Hs.length&&Hs[0].a.length!==cur.length)Hs.length=0;Hs.unshift({t:now,a:cur});while(Hs.length>2&&now-Hs[Hs.length-2].t>=150)Hs.pop()},
   // image d'il y a au moins 120 ms (pour voir qu'une fléchette vibre encore, quel que soit le rythme des images)
   oldLR(){const Hs=this.lrH;if(!Hs||Hs.length<2)return this.prev;const now=Hs[0].t;for(let k=1;k<Hs.length;k++)if(now-Hs[k].t>=120)return Hs[k].a;return Hs[Hs.length-1].a},
-  lrAvg(cur){const R=this.lrR;if(window.__noLR||!R||R.length<3||R[0]!==cur)return cur;const a=R[0],b=R[1],c=R[2],o=new Uint8ClampedArray(a.length);
-    for(let j=0;j<o.length;j++)o[j]=(a[j]+b[j]+c[j]+1)/3;return o},
+  stillSince(){return(this.stT0P||0)-130}, // images prises depuis que la fléchette est immobile (et celle de comparaison, 120 ms avant)
+  lrAvg(cur){const R0=this.lrR;if(window.__noLR||!R0||R0[0]!==cur)return cur;const R=R0.filter(a=>!(a.t<this.stillSince()));if(R.length<2)return cur;
+    const o=new Uint8ClampedArray(cur.length);if(R.length===2){const a=R[0],b=R[1];for(let j=0;j<o.length;j++)o[j]=(a[j]+b[j]+1)>>1;return o}
+    const a=R[0],b=R[1],c=R[2];for(let j=0;j<o.length;j++)o[j]=(a[j]+b[j]+c[j]+1)/3;return o},
   avgF(still){ // moyenne des 3 dernières images (bruit de la caméra réduit) quand l'image est stable ; mélange fait par la carte graphique
     const L=this.frameF;if(!still||!L||!L.ok||(this.ringN||0)<3)return L;
-    const R=[this.ring0,this.ring1,this.ring2].filter(o=>o&&o.ok&&o.w===L.w&&o.h===L.h);if(R.length<2)return L;
+    const R=[this.ring0,this.ring1,this.ring2].filter(o=>o&&o.ok&&o.w===L.w&&o.h===L.h&&!(o.t<this.stillSince()));if(R.length<2)return L;
     const w=L.w,h=L.h;let o=this.avgC;if(!o||o.w!==w||o.h!==h){const c=document.createElement("canvas");c.width=w;c.height=h;o=this.avgC={c,x:c.getContext("2d",{willReadFrequently:true}),w,h,sc:L.sc}}
     o.x.globalAlpha=1;o.x.drawImage(R[0].c,0,0);for(let k=1;k<R.length;k++){o.x.globalAlpha=1/(k+1);o.x.drawImage(R[k].c,0,0)}o.x.globalAlpha=1;o.ok=true;return o},
   copyF(C,key){if(!C)return;let o=this[key];if(!o||o===C||o.w!==C.w||o.h!==C.h){const c=document.createElement("canvas");c.width=C.w;c.height=C.h;o=this[key]={c,x:c.getContext("2d",{willReadFrequently:true}),w:C.w,h:C.h,sc:C.sc}}
@@ -2137,12 +2226,15 @@ const det={
     let o=this[key];if(!o||o.w!==w||o.h!==h){const c=document.createElement("canvas");c.width=w;c.height=h;o=this[key]={c,x:c.getContext("2d",{willReadFrequently:true}),w,h,sc}}
     try{this.vdraw(o.x,this.bx+this.off[0],this.by+this.off[1],this.bw,this.bh,0,0,w,h);o.ok=true}catch(e){o.ok=false}},
   snapV(){ // une seule lecture de l'image caméra par étape (zone de la cible + marge de suivi) : suivi, alignement et capture en sont tirés
-    this.vfOk=false;if(!vw||!vh||!this.bw||vw*vh<=2.2e6||window.__noSnap)return; // utile seulement au-delà de la Full HD (4K)
+    this.vfOk=false;if(!vw||!vh||!this.bw||window.__noSnap)return; // une seule lecture de l'image caméra par étape, quelle que soit la résolution
     const mg=this.bw*.3,x0=Math.max(0,Math.floor(this.bx+this.off[0]-mg)),y0=Math.max(0,Math.floor(this.by+this.off[1]-mg)),
       x1=Math.min(vw,Math.ceil(this.bx+this.off[0]+this.bw+mg)),y1=Math.min(vh,Math.ceil(this.by+this.off[1]+this.bh+mg));
     if(x1-x0<16||y1-y0<16)return;const sc=Math.min(1,2400/Math.max(x1-x0,y1-y0)),w=Math.round((x1-x0)*sc),h=Math.round((y1-y0)*sc);
-    if(!this.vfc||this.vfc.width!==w||this.vfc.height!==h){this.vfc=document.createElement("canvas");this.vfc.width=w;this.vfc.height=h;this.vfx=this.vfc.getContext("2d",{willReadFrequently:true})}
-    try{this.vfx.drawImage(video,x0,y0,x1-x0,y1-y0,0,0,w,h);this.vf={x:x0,y:y0,s:w/(x1-x0),w:x1-x0,h:y1-y0};this.vfOk=true}catch(e){}},
+    if(!this.vfc||this.vfc.width!==w||this.vfc.height!==h){this.vfc=document.createElement("canvas");this.vfc.width=w;this.vfc.height=h;this.vfx=this.vfc.getContext("2d",{willReadFrequently:true});
+      // découpe et réduction faites par la carte graphique, puis une seule copie de la zone utile vers la mémoire (au lieu de l'image 4K entière)
+      this.vgc=document.createElement("canvas");this.vgc.width=w;this.vgc.height=h;this.vgx=this.vgc.getContext("2d",{alpha:false})}
+    try{if(this.vgx&&!window.__noGpu){this.vgx.drawImage(video,x0,y0,x1-x0,y1-y0,0,0,w,h);this.vfx.drawImage(this.vgc,0,0)}else this.vfx.drawImage(video,x0,y0,x1-x0,y1-y0,0,0,w,h);
+      this.vf={x:x0,y:y0,s:w/(x1-x0),w:x1-x0,h:y1-y0};this.vfOk=true}catch(e){}},
   // dessine une zone de l'image caméra (coordonnées vidéo) : depuis la lecture de l'étape si elle la contient, sinon depuis la vidéo
   vdraw(ctx,sx,sy,sw,sh,dx,dy,dw,dh){const f=this.vf;
     if(this.vfOk&&sx>=f.x-.5&&sy>=f.y-.5&&sx+sw<=f.x+f.w+.5&&sy+sh<=f.y+f.h+.5)ctx.drawImage(this.vfc,(sx-f.x)*f.s,(sy-f.y)*f.s,sw*f.s,sh*f.s,dx,dy,dw,dh);
@@ -2298,10 +2390,10 @@ const det={
     }else{
       let bigP=0;if(cP>=minP*.5){const cs=this.blobs(binP,minP*.4);bigP=cs.length?cs[0].n:0}
       this.lastCP=bigP;
-      if(bigP<minP*.6){if(!this.stable)this.stT0=Date.now();this.stable++}else this.stable=0;
+      if(bigP<minP*.6){if(!this.stable){this.stT0=Date.now();this.stT0P=performance.now()}this.stable++}else this.stable=0;
       const el=Date.now()-this.settleT;
       // fléchette immobile depuis au moins 200 ms, comparée à l'image d'il y a 120 ms : une fléchette qui vibre encore n'est pas analysée
-      if((this.stable>=2&&Date.now()-this.stT0>=200)||el>2500){this.phase="attente";this.analyze(this.stable>=2?this.lrAvg(cur):cur,cR,minP,t)}
+      if((this.stable>=2&&Date.now()-this.stT0>=150)||el>2500){this.phase="attente";this.analyze(this.stable>=2?this.lrAvg(cur):cur,cR,minP,t)}
     }
     if(this.removing&&Date.now()-this.removing>8000)this.removing=0;
   },
@@ -2463,8 +2555,8 @@ const det={
       if(locked())break;
       if(game.turn.some(o=>o.b&&Math.hypot(o.b[0]-bx,o.b[1]-by)<2.5))continue;
       const d=scoreAt(bx,by);d.auto=true;{const w=nearWire(bx,by);if(w){d.alt=w.alt;d.altD=w.d}}d.pt=[vx,vy];d.b=[bx,by];d.pp=[tx,ty];d.tl=tl?[tl[0],tl[1]]:null;if(tr)d.dbg=Object.assign({nk:keep.length},tr);try{this.snapDiag(d)}catch(e){}d.bp=c.pix.filter((p,k)=>k%Math.max(1,Math.floor(c.n/160))===0);(this.pixOf||(this.pixOf=new WeakMap())).set(d,c.pix);
-      if(addDart(d)){hits++;flashDart(game.turn.length-1);setStatus("Touché : "+lab(d)+" ("+d.value+")","hit");
-        if(d.alt&&!locked())setMsg("Sur un fil : "+lab(d)+" ou "+lab(d.alt)+" ? Touche « ou "+lab(d.alt)+" » si besoin","")}
+      if(addDart(d)){hits++;flashDart(game.turn.length-1);setStatus("Touché : "+dlab(d)+(isCricket()?"":" ("+d.value+")"),"hit");
+        if(d.alt&&!locked()&&!(isPass(d)&&isPass(d.alt)))setMsg("Sur un fil : "+dlab(d)+" ou "+dlab(d.alt)+" ? Touche « ou "+dlab(d.alt)+" » si besoin","")}
     }
     if(hits){try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}}
     else setStatus("Même fléchette, ignorée","on");
@@ -2574,7 +2666,10 @@ const det={
     if(ep<2||ptLen>=ep*.85)ext=lastAny;         // la pointe en métal est visible : on la suit jusqu'au bout
     else ext=Math.max(lastAny,barrel+ep);       // pointe peu visible : bout du fût + longueur de pointe
     let fx0=0,fy0=0,fn=0;P.forEach(([x,y],k)=>{if(pr[k]<=mn+1.6){fx0+=x;fy0+=y;fn++}});fx0/=fn;fy0/=fn;this._tail=[fx0,fy0]; // bout côté empennage
-    const ex=tx+dx*ext,ey=ty+dy*ext,rf=this.refineF(tx,ty,dx,dy,[fx0,fy0]);
+    const ex=tx+dx*ext,ey=ty+dy*ext;let rf=this.refineF(tx,ty,dx,dy,[fx0,fy0]);
+    // suivi fin parti un peu plus loin que le suivi grossier (qui écarte les ombres) : il a sans doute continué dans l'ombre de la pointe.
+    // Au-delà de ~22 mm d'écart, c'est le suivi grossier qui s'est perdu : on garde le suivi fin.
+    if(rf&&!window.__noClamp){const ov=((rf[0]-ex)*dx+(rf[1]-ey)*dy)/Math.max(.2,this.mm);if(ov>3.5&&ov<22){const k=ov*Math.max(.2,this.mm);rf=[rf[0]-dx*k,rf[1]-dy*k,rf[2]]}}
     if(window.__fl)this._tr={u,ax:[dx,dy],t0:[tx,ty],ext:[ex,ey],rf:rf?[rf[0],rf[1]]:null};
     return rf||[Math.round(ex),Math.round(ey),999];
   },
@@ -2683,7 +2778,10 @@ const det={
       if(Ce){const dl=this.dlenT(Ce,140,.25);if(dl>4){const Lm=140*Math.hypot(ex2-tail[0],ey2-tail[1])/dl;
         if(Lm>70&&Lm<190){(this.lenH=this.lenH||[]).push(Lm);if(this.lenH.length>15)this.lenH.shift();const so=this.lenH.slice().sort((a,b)=>a-b);if(so.length>=3)this.dartLen=so[so.length>>1]}}}}
     // pointe métallique pas vue du tout (même couleur que la cible) : bout du fût + longueur habituelle d'une pointe
-    if(front!==null&&barW/gl>=5&&(last-front)/g<.5)end=Math.max(last,Math.min(front+19*g,last+5*g));
+    // (pointe noire, ou pointe sur un fond de même couleur) : on ajoute toute la longueur de la pointe, apprise sur les fléchettes où elle se voit
+    const PL=this.ptLen||22;
+    if(front!==null&&barW/gl>=5&&(last-front)/g<.5)end=Math.min(lim,Math.max(last,front+PL*g)); // pointe pas (ou à peine) vue
+    else if(!occ&&front!==null&&barW/gl>=5){const pl=(last-front)/g;if(pl>12&&pl<36){(this.ptH=this.ptH||[]).push(pl);if(this.ptH.length>15)this.ptH.shift();const so=this.ptH.slice().sort((a,b)=>a-b);if(so.length>=3)this.ptLen=Math.max(16,Math.min(32,so[so.length>>1]))}}
     if(this._rfT)this._rfT.push(['fin',performance.now()]);
     const fx=X1+dx*end+qx2*off,fy=Y1+dy*end+qy2*off;
     return[fx/sP-.5,fy/sP-.5,end/sP];
@@ -2806,10 +2904,10 @@ UPD.afterStart();
 if(NATIVE)setTimeout(()=>UPD.check(false),4000); // vérification discrète au démarrage
 
 // banc d'essai de la détection (adresse avec ?banc) : rien n'est chargé en temps normal
-if(/[?&]banc\b/.test(location.search)){
+if(/[?&](banc|test)\b/.test(location.search)){
   window.__fl={get Hi(){return Hi},applyH,startStream:s=>startStream(s,false),get game(){return game},det,scoreAt,lab,R,ORDER,settings,newGame,applyZoom,
     ready:()=>!autoCal.on&&!!H&&!!det.ctx,addDart,mk,nextTurn};
-  const sc=document.createElement("script");sc.src="banc.js";document.body.append(sc);
+  if(/[?&]banc\b/.test(location.search)){const sc=document.createElement("script");sc.src="banc.js";document.body.append(sc)}
 }
 })();
 </script>
