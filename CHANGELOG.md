@@ -2,6 +2,11 @@
 
 Les versions précédentes restent toutes dans l'historique GitHub (onglet « Commits ») : on peut revenir à n'importe laquelle.
 
+## v46
+
+- **« D'oh ! » aussi quand toute la volée finit dans le 5 et le 1** (les voisins du 20) : 5-5-5, 1-1-1, 5-5-1, 5-1-1…
+  en plus du 20-5-1. Toujours en simple uniquement.
+
 ## v45
 
 - **« D'oh ! » sur un 26** : quand les 3 fléchettes du tour sont 20, 5 et 1 en simple (dans n'importe quel ordre),
