@@ -2,6 +2,12 @@
 
 Les versions précédentes restent toutes dans l'historique GitHub (onglet « Commits ») : on peut revenir à n'importe laquelle.
 
+## v48
+
+- **Carillon quand la volée contient un triple 20** (son fourni par Nathan), joué à la fin de l'annonce, une seule fois
+  par volée (même avec plusieurs T20 ou un 180). Aussi sur une partie gagnée, pas sur un bust. Même interrupteur dans Partie.
+- **Nouveau « D'oh ! »** (son fourni par Nathan) à la place de l'ancien.
+
 ## v47
 
 - **« T'es nul ! » sur un 1-1-1** (son fourni par Nathan) à la place du « D'oh ! ». Les autres volées (20-5-1, 5-5-5,
