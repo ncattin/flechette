@@ -2,6 +2,11 @@
 
 Les versions précédentes restent toutes dans l'historique GitHub (onglet « Commits ») : on peut revenir à n'importe laquelle.
 
+## v47
+
+- **« T'es nul ! » sur un 1-1-1** (son fourni par Nathan) à la place du « D'oh ! ». Les autres volées (20-5-1, 5-5-5,
+  mélanges de 5 et de 1) gardent le « D'oh ! ». Même interrupteur dans Partie.
+
 ## v46
 
 - **« D'oh ! » aussi quand toute la volée finit dans le 5 et le 1** (les voisins du 20) : 5-5-5, 1-1-1, 5-5-1, 5-1-1…
