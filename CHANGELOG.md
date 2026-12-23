@@ -2,6 +2,19 @@
 
 Les versions précédentes restent toutes dans l'historique GitHub (onglet « Commits ») : on peut revenir à n'importe laquelle.
 
+## v49
+
+- **Plus de 0 comptés tout seuls quand un doigt reste devant la cible** après le retrait des fléchettes. L'image
+  « cible vide » n'est plus prise tant qu'il reste quelque chose devant la cible (comparée à la dernière cible vide sûre ;
+  un objet laissé immobile plus de 6 s est accepté). Avant : le départ du doigt comptait comme une fléchette (souvent un 0)
+  et le tour suivant pouvait rester bloqué. Banc avec doigt : 3 fantômes et 16 fléchettes manquées sur 3 parties → 0 et 0.
+- **Pointe mieux suivie quand le suivi fin s'arrête au bout du fût** : si la pointe n'est qu'en partie vue, on ajoute la
+  longueur de pointe apprise ; si le suivi fin n'a presque rien trouvé, on garde le suivi grossier quand il va plus loin.
+  Comparaison sur les mêmes lancers (200 fléchettes, 5 modèles dont vertes et toutes noires) : 124 justes contre 122 en v48.
+- **20-5-1 et 1-1-1 : « Andouille ! »** (fichier Voix_test1 de Nathan). Le « D'oh ! » reste sur les autres volées en 5 et 1.
+- Banc d'essai : fléchettes vertes et toutes noires, scénario « doigt resté devant la cible » (`doigt=rim|in`),
+  lancers identiques d'un essai à l'autre.
+
 ## v48
 
 - **Carillon quand la volée contient un triple 20** (son fourni par Nathan), joué à la fin de l'annonce, une seule fois

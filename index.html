@@ -765,7 +765,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
     <div class="field"><span class="lab">Touche un prénom pour l'ajouter ou le retirer de la partie</span><div class="chips" id="roster" data-empty="Personne pour l'instant : crée un prénom ci-dessous."></div>
       <div class="prow"><input type="text" id="newName" maxlength="16" placeholder="Nouveau prénom" aria-label="Prénom de la nouvelle personne" autocomplete="off" autocapitalize="words" enterkeyhint="done"><button class="create" id="createP">Ajouter</button></div></div>
     <div class="toggle"><label for="voiceOn">Annonce vocale des scores</label><input type="checkbox" id="voiceOn"></div>
-    <div class="toggle"><label for="dohOn">Bruitages : « D'oh ! » (20-5-1, 5 et 1), « T'es nul ! » (1-1-1), carillon (triple 20)</label><input type="checkbox" id="dohOn"></div>
+    <div class="toggle"><label for="dohOn">Bruitages : « Andouille ! » (20-5-1, 1-1-1), « D'oh ! » (5 et 1), carillon (triple 20)</label><input type="checkbox" id="dohOn"></div>
     <div class="field" id="voiceBox"><label for="voiceSel">Voix des annonces</label><select id="voiceSel"></select>
       <label for="pitchR">Hauteur : <b id="pitchV"></b></label><input type="range" id="pitchR" min="0.5" max="2" step="0.05">
       <label for="rateR">Vitesse : <b id="rateV"></b></label><input type="range" id="rateR" min="0.6" max="1.6" step="0.05">
@@ -843,7 +843,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 (function(){
 "use strict";
 const $=id=>document.getElementById(id);
-const VER="v48";
+const VER="v49";
 /* ---------- langues : français par défaut à chaque démarrage, anglais ou espagnol au choix ---------- */
 // Le choix vaut tant que l'appli est ouverte ; à la fermeture complète, elle repart en français.
 let LANG="fr";try{const l=sessionStorage.getItem("fl_lang");if(l==="en"||l==="es")LANG=l}catch(e){}
@@ -860,7 +860,7 @@ const I18N={
 "Ajuster à la main":["Adjust by hand","Ajustar a mano"],"Voir la détection":["Show detection","Ver la detección"],"Quitter la démo":["Exit demo","Salir de la demo"],
 "+ Fléchette":["+ Dart","+ Dardo"],"Tour suivant":["Next turn","Siguiente turno"],
 "Touche une fléchette pour corriger son score, ou un joueur pour modifier son total.":["Tap a dart to fix its score, or a player to edit their total.","Toca un dardo para corregir su puntuación, o un jugador para cambiar su total."],
-"Simple":["Single","Simple"],"Double":["Double","Doble"],"Triple":["Treble","Triple"],"Bull 50":["Bull 50","Diana 50"],"Raté":["Miss","Fallo"],"Bruitages : « D'oh ! » (20-5-1, 5 et 1), « T'es nul ! » (1-1-1), carillon (triple 20)":["Sounds: “D'oh!” (20-5-1, 5 and 1), “T'es nul!” (1-1-1), chime (treble 20)","Sonidos: «D'oh!» (20-5-1, 5 y 1), «T'es nul!» (1-1-1), campana (triple 20)"],"Prêt à jouer ?":["Ready to play?","¿Listo para jugar?"],"Bon retour !":["Welcome back!","¡Bienvenido de nuevo!"],"Partie en cours":["Game in progress","Partida en curso"],"Aucun joueur enregistré":["No saved players","Ningún jugador guardado"],"Reprendre la partie":["Resume game","Reanudar la partida"],"Nouvelle partie":["New game","Nueva partida"],"Joueurs":["Players","Jugadores"],"Réglages":["Settings","Ajustes"],
+"Simple":["Single","Simple"],"Double":["Double","Doble"],"Triple":["Treble","Triple"],"Bull 50":["Bull 50","Diana 50"],"Raté":["Miss","Fallo"],"Bruitages : « Andouille ! » (20-5-1, 1-1-1), « D'oh ! » (5 et 1), carillon (triple 20)":["Sounds: “Andouille!” (20-5-1, 1-1-1), “D'oh!” (5 and 1), chime (treble 20)","Sonidos: «Andouille!» (20-5-1, 1-1-1), «D'oh!» (5 y 1), campana (triple 20)"],"Prêt à jouer ?":["Ready to play?","¿Listo para jugar?"],"Bon retour !":["Welcome back!","¡Bienvenido de nuevo!"],"Partie en cours":["Game in progress","Partida en curso"],"Aucun joueur enregistré":["No saved players","Ningún jugador guardado"],"Reprendre la partie":["Resume game","Reanudar la partida"],"Nouvelle partie":["New game","Nueva partida"],"Joueurs":["Players","Jugadores"],"Réglages":["Settings","Ajustes"],
 "Accueil":["Home","Inicio"],"Quitter la partie ?":["Leave the game?","¿Salir de la partida?"],"Pause : retour à l'accueil":["Pause: back to home","Pausa: volver al inicio"],"La partie reste dans « Reprendre la partie ».":["The game stays under “Resume game”.","La partida queda en «Reanudar la partida»."],
 "Abandonner la partie":["Abandon the game","Abandonar la partida"],"Elle est enregistrée « non finie » dans les statistiques.":["It is saved as “unfinished” in the statistics.","Se guarda como «sin terminar» en las estadísticas."],"Continuer à jouer":["Keep playing","Seguir jugando"],
 "Créer":["Create","Crear"],"Nouveau joueur":["New player","Nuevo jugador"],"Aucun joueur enregistré pour l'instant.":["No saved players yet.","Aún no hay jugadores guardados."],"La partie en cours sera abandonnée. Continuer ?":["The current game will be abandoned. Continue?","La partida en curso se abandonará. ¿Continuar?"],"Cadence reçue :":["Frame rate:","Fotogramas:"],"analyse :":["analysis:","análisis:"],"Passe":["No score","Nada"],"aucune marque":["no mark","ninguna marca"],
@@ -1099,7 +1099,8 @@ function announce(d,corr){
     const pth=ev.rem<=120?finishPath(ev.rem,3-game.turn.length,settings.out):null;if(pth){fr+=". Finish "+sayPath(pth);en+=". Checkout "+sayPathEn(pth)}} // jamais « 17 : 17 », lu comme une heure
   // un 26 : la fléchette est annoncée normalement, puis le « D'oh ! » juste après
   // 1-1-1 : « T'es nul ! » ; sinon (20-5-1, 5-5-5, mélange de 5 et de 1) : « D'oh ! »
-  if(isTwentySix()&&!ev.bust&&!ev.won){const nul=game.turn.every(x=>x.num===1);voice.say(fr,en,true,()=>doh.play(nul));return}
+  // 20-5-1 et 1-1-1 : Voix_test1 (fournie par Nathan) ; autres volées dans le 5 et le 1 : « D'oh ! »
+  if(isTwentySix()&&!ev.bust&&!ev.won){const ns=game.turn.map(x=>x.num).sort((p,q)=>p-q).join(),nul=ns==="1,1,1"||ns==="1,5,20";voice.say(fr,en,true,()=>doh.play(nul));return}
   if(hasT20(ev)){voice.say(fr,en,true,()=>doh.play("t20"));return}
   voice.say(fr,en,true);
 }
@@ -2419,7 +2420,21 @@ const det={
       if(mv<.15||mv>Math.max(8,this.bw*.02))return; // rien à corriger, ou changement trop brutal (main devant la cible…)
       calib.pts=er.pts;updateH(er.pts);save("fl_calib",calib)}catch(e){console.warn(e)}
   },
-  resetRef(){this.settleUntil=0;this.ref=null;this.refG=null;this.prev=null;this.empty=null;this.nz=null;this.seenN=0;this.idleN=0;this.removing=0;this.handSeen=0;this.stillHand=0;this.phase="attente";this.stable=0},
+  resetRef(){this.settleUntil=0;this.ref=null;this.refG=null;this.prev=null;this.empty=null;this.base=null;this.baseDiffT=0;this.nz=null;this.seenN=0;this.idleN=0;this.removing=0;this.handSeen=0;this.stillHand=0;this.phase="attente";this.stable=0},
+  // image « cible vide » : elle ne doit jamais contenir une main ou un doigt resté devant la cible (sinon, quand il part,
+  // sa disparition ressemble à une nouvelle fléchette : un 0 ou un faux score compté tout seul, et le tour suivant bloqué).
+  // On la compare à la dernière cible vide sûre : s'il reste quelque chose, on garde l'ancienne, jusqu'à 6 s (objet laissé exprès).
+  setEmptySafe(cur,t,minP){
+    if(!this.base||!this.mask){this.base=cur;this.empty=cur;this.baseDiffT=0;return true}
+    const W=this.PW,N=W*this.PH,m=this.mask,bA=this.norm(this.base,cur);
+    if(!this.bbuf||this.bbuf.length!==N)this.bbuf=new Uint8Array(N);const bb=this.bbuf;let c=0;
+    for(let i=0,j=0;i<N;i++,j+=4){bb[i]=0;if(!m[i]||!this.inV(i))continue;if(this.rdiff(cur,bA,i,j,t)&&!this.shadow(cur,bA,j)){bb[i]=1;c++}}
+    let big=0;if(c>=minP*.5){const cs=this.blobs(bb,minP*.5).filter(q=>q.x1-q.x0<W*.55&&q.y1-q.y0<this.PH*.55);big=cs.length?cs[0].n:0}
+    const now=Date.now();
+    if(big<minP*.8){this.base=cur;this.empty=cur;this.baseDiffT=0;return true}
+    if(!this.baseDiffT)this.baseDiffT=now;
+    if(now-this.baseDiffT>6000){this.base=cur;this.empty=cur;this.baseDiffT=0;return true}
+    this.empty=this.base;return false},
   grabTo(ctx,src,sx,sy,sw,sh,w,h){ctx.clearRect(0,0,ctx.canvas.width,ctx.canvas.height);ctx.drawImage(src,sx,sy,sw,sh,0,0,w,h);return ctx.getImageData(0,0,w,h).data},
   gray(d,n){const g=new Float32Array(n);for(let i=0,j=0;i<n;i++,j+=4)g[i]=d[j]*.299+d[j+1]*.587+d[j+2]*.114;return g},
   grad(g,w,h){const o=new Float32Array(w*h);for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x;o[i]=Math.abs(g[i+1]-g[i-1])+Math.abs(g[i+w]-g[i-w])}return o},
@@ -2506,7 +2521,7 @@ const det={
     const cur=FF&&FF.ok?this.grabTo(this.ctx,FF.c,0,0,FF.w,FF.h,this.PW,this.PH):this.grabV(this.ctx,this.bx+this.off[0],this.by+this.off[1],this.bw,this.bh,this.PW,this.PH);
     const N=this.PW*this.PH;this.pushLR(cur);
     {const kx=this.PW/this.bw,ky=this.PH/this.bh,mg=8;this.vb=[Math.ceil((mg-this.bx-this.off[0])*kx),Math.floor((vw-mg-this.bx-this.off[0])*kx),Math.ceil((mg-this.by-this.off[1])*ky),Math.floor((vh-mg-this.by-this.off[1])*ky)]}
-    if(!this.ref){this.setRef(cur);this.empty=cur;this.prev=cur;this.nz=new Float32Array(N).fill(3);this.learn=0;return}
+    if(!this.ref){this.setRef(cur);this.empty=cur;this.base=cur;this.prev=cur;this.nz=new Float32Array(N).fill(3);this.learn=0;return}
     if(this.afterMove&&this.ref){this.afterMove=false; // retour au calme après un mouvement
       if(!this.boardOK(cur)){autoCal.start("Téléphone déplacé : je recadre la cible…");return}
       let ch=0,tot=0;const rr=this.norm(this.ref,cur),tt=this.thr();for(let i=0,j=0;i<N;i+=7,j+=28){if(!this.mask[i])continue;tot++;if(this.diff(cur,rr,j)>tt*1.5)ch++}
@@ -2517,7 +2532,7 @@ const det={
     // apprentissage du bruit propre à chaque pixel (grain, scintillement des lampes, reflets)
     const learnNz=(skip)=>{const nz=this.nz,p=this.prev,fast=this.learn>0;
       for(let i=0,j=0;i<N;i++,j+=4){if(!m[i]||(skip&&skip[i]))continue;const d=this.diff(cur,p,j);nz[i]=d>nz[i]?nz[i]*(fast?.4:.8)+d*(fast?.6:.2):nz[i]*.985+d*.015}};
-    if(this.learn>0){learnNz(null);this.learn--;this.prev=cur;this.setRef(cur);this.empty=cur;if(!this.learn)setStatus("Prêt : en attente d'une fléchette","on");else setStatus("Calibrage du bruit de l'image…","busy");return}
+    if(this.learn>0){learnNz(null);this.learn--;this.prev=cur;this.setRef(cur);this.empty=cur;this.base=cur;if(!this.learn)setStatus("Prêt : en attente d'une fléchette","on");else setStatus("Calibrage du bruit de l'image…","busy");return}
     const rA=this.norm(this.ref,cur),pA=this.norm(idle?this.prev:this.oldLR(),cur);
     // (une main devant la cible n'est pas un mouvement du téléphone : la logique « main » s'en charge, avec le retrait des fléchettes)
     if(!this.bin||this.bin.length!==N){this.bin=new Uint8Array(N);this.binP=new Uint8Array(N)}
@@ -2543,12 +2558,12 @@ const det={
     if(big>0||hand||!idle||cR>=minP*.5)this.emaN=0; // quelque chose bouge : la moyenne glissante repart de l'image actuelle
     if(hand)this.handSeen=Date.now();
     if(this.pendingRemoval&&this.pendT&&Date.now()-this.pendT>8000&&this.phase==="attente"){ // retrait jamais vu : l'image actuelle devient la référence
-      this.pendingRemoval=false;this.pendT=0;this.setRef(cur);this.empty=cur;this.prev=cur;setStatus("Prêt : en attente d'une fléchette","on");return}
+      this.pendingRemoval=false;this.pendT=0;this.setRef(cur);this.empty=cur;this.base=cur;this.prev=cur;setStatus("Prêt : en attente d'une fléchette","on");return}
     if(this.settleUntil&&Date.now()<this.settleUntil){ // juste après un retrait : la main s'éloigne, l'image de la cible vide se reconstruit
       if((big>=minP*.5||hand)&&Date.now()-this.settleT0<4000)this.settleUntil=Date.now()+500;
       // l'image « cible vide » n'est refaite que si la cible doit vraiment être vide : après « Main retirée, rien compté » les fléchettes sont
       // encore plantées, et les prendre pour la cible vide empêchait ensuite de voir leur retrait (pas de « joueur suivant »)
-      this.setRef(cur);if(!game.turn.length&&!this.pendingRemoval)this.empty=cur;this.phase="attente";this.seenN=0;this.idleN=0;this.handSeen=0;return}
+      this.setRef(cur);if(!game.turn.length&&!this.pendingRemoval)this.setEmptySafe(cur,t,minP);this.phase="attente";this.seenN=0;this.idleN=0;this.handSeen=0;return}
     if(idle&&!hand&&big<minP&&((this.handSeen&&Date.now()-this.handSeen>300)||((this.removing||this.pendingRemoval||(game.turn.length&&locked()))&&Date.now()-(this.lastChk||0)>1200))){
       this.lastChk=Date.now();this.analyze(cur,cR,minP,t);return}
     if(idle){
@@ -2557,7 +2572,7 @@ const det={
       else{this.seenN=0;this.seenT=0;this.idleN=(this.idleN||0)+1;const nowI=Date.now();
         // nouvelle référence seulement après 300 ms de calme réel (compter les étapes ne suffisait pas : leur rythme varie avec la vitesse du téléphone, et une fléchette floue à son arrivée était avalée par la référence)
         if(big>=minP*.4||!this.calmT0)this.calmT0=nowI;
-        if(this.idleN>=4&&(nowI-this.calmT0>=300||this.idleN>=90)){this.idleN=0;this.calmT0=nowI;this.setRef(cur);if(!game.turn.length&&!this.pendingRemoval&&!this.removing)this.empty=cur;this.recal()}}
+        if(this.idleN>=4&&(nowI-this.calmT0>=300||this.idleN>=90)){this.idleN=0;this.calmT0=nowI;this.setRef(cur);if(!game.turn.length&&!this.pendingRemoval&&!this.removing)this.setEmptySafe(cur,t,minP);this.recal()}}
     }else{
       let bigP=0;if(cP>=minP*.5){const cs=this.blobs(binP,minP*.4);bigP=cs.length?cs[0].n:0}
       this.lastCP=bigP;
@@ -2658,7 +2673,7 @@ const det={
       this.pendingRemoval=false;const kF=this.refF;this.setRef(this.empty);this.refF=kF;this.refFpend=false;setStatus("En attente d'une fléchette","on");return}
     // 1) la cible est redevenue vide : fléchettes retirées
     if(bigE<minP*.8||(gone&&(this.removing||this.pendingRemoval||locked()))){
-      this.settleT0=Date.now();this.settleUntil=this.settleT0+700;this.setRef(cur);this.empty=cur;const wasRemoving=this.removing;this.removing=0;
+      this.settleT0=Date.now();this.settleUntil=this.settleT0+700;this.setRef(cur);this.setEmptySafe(cur,t,minP);const wasRemoving=this.removing;this.removing=0;
       if(this.pendingRemoval){this.pendingRemoval=false;setStatus("Cible vide, à toi de jouer","on");return}
       // aucune main vue et tour pas fini : la (les) fléchette(s) sont tombées -> ratées, le joueur continue
       // une fléchette tombe juste après l'impact ; plantée depuis plus de 2,5 s, sa disparition est un retrait (main pas vue) :
@@ -2694,7 +2709,7 @@ const det={
     for(let i=added.length-1;i>0;i--)if(added[i].n<minP*1.3)added.splice(i,1);
     if(removed&&!added.length){
       this.setRef(cur);
-      if(!game.turn.length&&!this.pendingRemoval){this.empty=cur;setStatus("En attente d'une fléchette","on");return}
+      if(!game.turn.length&&!this.pendingRemoval){this.setEmptySafe(cur,t,minP);setStatus("En attente d'une fléchette","on");return}
       // fléchette disparue sans main : tombée seulement si elle venait d'arriver (< 2,5 s, même la 3e) ; plantée depuis plus longtemps, c'est un retrait
       const goneOld=game.turn.some(o=>o.auto&&o.bp&&o.num!==0&&this.isGone(o.bp,bE)&&!(o.at&&Date.now()-o.at<2500));
       if(this.removing||this.pendingRemoval||goneOld){if(!this.removing)this.removing=Date.now();setStatus("Retrait des fléchettes…","busy");return}
@@ -2843,6 +2858,9 @@ const det={
     // Si le fût a bien été vu mais presque pas de pointe derrière, et que le suivi grossier (qui ajoute la longueur d'une pointe) va plus loin, on le suit.
     {const ri=this._rfInfo;if(!window.__noExt&&rf&&ri&&ri.seenBar&&ri.front!=null&&!ri.occ&&(ri.last-ri.front)/ri.g<ri.PL*.35&&ri.dark>=.15){const mm=Math.max(.2,this.mm),sh=((ex-rf[0])*dx+(ey-rf[1])*dy)/mm;
       if(sh>4&&sh<30){rf=[rf[0]+dx*sh*mm,rf[1]+dy*sh*mm,rf[2]];if(window.__fl)this._rfInfo.ext2=+sh.toFixed(1)}}}
+    // suivi fin qui n'a presque rien trouvé (pointe et bout du fût peu contrastés) alors que le suivi grossier, qui ajoute la longueur d'une pointe, va plus loin : on prend le grossier
+    {const ri=this._rfInfo;if(!window.__noTiny&&rf&&ri&&!ri.occ&&ri.g&&ri.last/ri.g<6&&(ri.front==null||ri.barW/ri.gl<5)){const mm=Math.max(.2,this.mm),sh=((ex-rf[0])*dx+(ey-rf[1])*dy)/mm;
+      if(sh>3&&sh<30){rf=[rf[0]+dx*sh*mm,rf[1]+dy*sh*mm,rf[2]];if(window.__fl)this._rfInfo.tiny=+sh.toFixed(1)}}}
     // suivi fin parti un peu plus loin que le suivi grossier (qui écarte les ombres) : il a sans doute continué dans l'ombre de la pointe.
     // Au-delà de ~22 mm d'écart, c'est le suivi grossier qui s'est perdu : on garde le suivi fin.
     if(rf&&!window.__noClamp){const ov=((rf[0]-ex)*dx+(rf[1]-ey)*dy)/Math.max(.2,this.mm);if(ov>3.5&&ov<22){const k=ov*Math.max(.2,this.mm);rf=[rf[0]-dx*k,rf[1]-dy*k,rf[2]]}}
@@ -2962,7 +2980,7 @@ const det={
         if(ix<0||iy<0||ix>=w||iy>=h)continue;const j=(iy*w+ix)*4,sr=r[j]*k0+r[j+1]*k1+r[j+2]*k2;if(sr<200)continue;kn=true;if(c[j]+c[j+1]+c[j+2]<sr*.8){dk=true;break}}
       if(kn){dkK++;if(dk)dkN++}}
     this._rfInfo={front,last,PL,dark:dkK?+(dkN/dkK).toFixed(2):-1,barW:+barW.toFixed(1),gl:+gl.toFixed(2),g:+g.toFixed(2),occ,wsN:wsAll.length,seenBar};
-    if(front!==null&&barW/gl>=5&&(last-front)/g<.5)end=Math.min(lim,Math.max(last,front+PL*g)); // pointe pas (ou à peine) vue
+    if(front!==null&&barW/gl>=5&&(last-front)/g<(window.__noPt?.5:PL*.45))end=Math.min(lim,Math.max(last,front+PL*g)); // pointe pas (ou à peine) vue : bout du fût + longueur de pointe
     else if(!occ&&front!==null&&barW/gl>=5){const pl=(last-front)/g;if(pl>12&&pl<36){(this.ptH=this.ptH||[]).push(pl);if(this.ptH.length>15)this.ptH.shift();const so=this.ptH.slice().sort((a,b)=>a-b);if(so.length>=3)this.ptLen=Math.max(16,Math.min(32,so[so.length>>1]))}}
     if(this._rfT)this._rfT.push(['fin',performance.now()]);
     const fx=X1+dx*end+qx2*off,fy=Y1+dy*end+qy2*off;

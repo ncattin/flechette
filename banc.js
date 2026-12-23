@@ -11,10 +11,13 @@ const Q=new URLSearchParams(location.search);
 // tel : image comme celle d'un vrai téléphone (floue, jaunie, couleurs ternes, bruit fort, 1280x720, main qui tremble, capture d'écran qui secoue)
 const TEL=Q.has("tel");
 const POSE=Q.get("pose")||"dessous",NT=+(Q.get("n")||30),SEED=+(Q.get("seed")||1),SHAKE=+(Q.get("shake")||(TEL?3:1));
-const MANUEL=Q.has("manuel"),UHD=Q.has("uhd"),W=UHD?3840:TEL?1280:1920,H=UHD?2160:TEL?720:1080,F=0.82*W,CX=W/2,CY=H/2;
+const FINGER=Q.get("doigt")||"",FHOLD=+(Q.get("doigtms")||2500),MANUEL=Q.has("manuel"),UHD=Q.has("uhd"),W=UHD?3840:TEL?1280:1920,H=UHD?2160:TEL?720:1080,F=0.82*W,CX=W/2,CY=H/2;
 const R=FL.R,ORDER=FL.ORDER;
 let seed=SEED>>>0||1;const rnd=()=>{seed=(seed+0x6D2B79F5)>>>0;let t=seed;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296};
 const gauss=()=>{let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+// tirages des lancers à part : la suite des lancers ne dépend pas du nombre d'images rendues (même suite à chaque essai)
+let seedT=(SEED*7919+13)>>>0;const rT=()=>{seedT=(seedT+0x6D2B79F5)>>>0;let t=seedT;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296};
+const gaussT=()=>{let u=0,v=0;while(!u)u=rT();while(!v)v=rT();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
 
 /* ---------- caméra ---------- */
 const POSES={ // position du téléphone (mm) : x à droite, y vers le bas, z devant la cible
@@ -74,7 +77,7 @@ const noise=[0,1,2].map(()=>{const c=document.createElement("canvas");c.width=c.
 const LIGHT=nrm([-.12,.75,-.65]); // direction de la lumière (du plafond, devant la cible)
 const FLC=["#ffcc00","#2a8cff","#ff3d8b","#22c55e","#f97316"];
 function mkDart(bx,by,col,tk){
-  const d=nrm([gauss()*.1,-.22+gauss()*.12,1]),e1=nrm(cross(d,[0,0,1]).map((v,i)=>v+(i===0?1e-3:0))),e2=nrm(cross(d,e1)),rot=rnd()*Math.PI;
+  const d=nrm([gaussT()*.1,-.22+gaussT()*.12,1]),e1=nrm(cross(d,[0,0,1]).map((v,i)=>v+(i===0?1e-3:0))),e2=nrm(cross(d,e1)),rot=rT()*Math.PI;
   const f1=e1.map((v,i)=>v*Math.cos(rot)+e2[i]*Math.sin(rot)),f2=cross(d,f1);
   const T=TYPES[tk]||TYPES.std;
   return{bx,by,d,f1,f2,col:T.fc||col,T,P:s=>[bx+d[0]*s,by+d[1]*s,d[2]*s]};
@@ -92,6 +95,9 @@ const TYPES={
   mvg:{parts:[[0,20,1.1,.35,"#3a3b3e"],[20,71,3.4,3.4,"#a9abaf"],[71,105,2.3,2.1,"#c6e83a"]],rings:"#e6e23a",fl:[101,146,18],fc:"#dfe84a"},
   mvgn:{parts:[[0,20,1.1,.35,"#3a3b3e"],[20,71,3.4,3.4,"#a9abaf"],[71,105,2.3,2.1,"#c6e83a"]],rings:"#e6e23a",fl:[101,146,18],fc:"#1a1a1c"},
   mvgv:{parts:[[0,20,1.1,.35,"#3a3b3e"],[20,71,3.4,3.4,"#a9abaf"],[71,105,2.3,2.1,"#3fd15a"]],rings:"#e6e23a",fl:[101,146,18],fc:"#d8e64a"},
+  // vertes / toutes noires (pointe foncée comprise) : les cas difficiles signalés par Nathan
+  verte:{parts:[[0,22,1.1,.35,"#3a3b3e"],[22,70,3.5,3.5,"#2f7f45"],[70,106,2.4,2.2,"#2fbf4f"]],fl:[102,148,17],fc:"#2fbf4f"},
+  noirep:{parts:[[0,22,1.1,.35,"#2b2b2e"],[22,70,3.5,3.5,"#1b1b1d"],[70,106,2.4,2.2,"#111"]],fl:[102,148,17],fc:"#151515"},
   pnoire:{parts:[[0,24,1.15,.35,"#2b2b2e"],[24,72,3.6,3.6,"#55585e"],[72,108,2.6,2.4,"#1e1e22"]],fl:[104,150,17]}
 };
 const TYPE=Q.get("type")||"std",TLIST=Object.keys(TYPES);
@@ -115,7 +121,7 @@ function drawDart(x,D,shadow){
 const out=document.createElement("canvas");out.width=W;out.height=H;const ox=out.getContext("2d");
 const scene=document.createElement("canvas");scene.width=W;scene.height=H;const sx=scene.getContext("2d");
 const shd=document.createElement("canvas");shd.width=W;shd.height=H;const shx=shd.getContext("2d");
-let jolt=null,darts=[],hand=null,jx=0,jy=0,vx=0,vy=0,bump=0,expo=0,t0=performance.now();
+let finger=null,jolt=null,darts=[],hand=null,jx=0,jy=0,vx=0,vy=0,bump=0,expo=0,t0=performance.now();
 function render(){
   const now=performance.now(),t=(now-t0)/1000;
   sx.drawImage(bg,0,0);
@@ -127,6 +133,9 @@ function render(){
     sx.fillStyle="#c98d6c";sx.beginPath();sx.ellipse(0,0,130,105,0,0,7);sx.fill();
     for(let f=0;f<4;f++){sx.beginPath();sx.ellipse(-90+f*55,-120,26,80,.05*f,0,7);sx.fill()}
     sx.fillRect(-40,60,170,900);sx.restore()}
+  if(finger){const p=finger.p;sx.save();sx.translate(p[0],p[1]);sx.rotate(finger.a);
+    sx.fillStyle="rgba(0,0,0,.22)";sx.filter="blur(8px)";sx.beginPath();sx.ellipse(18,30,30,110,0,0,7);sx.fill();sx.filter="none";
+    sx.fillStyle="#c98d6c";sx.beginPath();sx.ellipse(0,0,26,95,0,0,7);sx.fill();sx.restore()}
   // tremblement du support + petit choc de temps en temps
   if(SHAKE){vx+=gauss()*.05*SHAKE;vy+=gauss()*.05*SHAKE;vx*=.85;vy*=.85;jx=(jx+vx)*.96;jy=(jy+vy)*.96}
   if(bump){bump--;jx+=bump>8?1.4*SHAKE:0}
@@ -149,12 +158,12 @@ function calErr(){ // écart (px) entre la cible repérée par l'appli et la vra
 function boundaryDist(bx,by){const r=Math.hypot(bx,by);let a=Math.atan2(bx,-by)*180/Math.PI;if(a<0)a+=360;
   let m=Math.min(...[R.bullIn,R.bullOut,R.trIn,R.trOut,R.dbIn,R.dbOut].map(q=>Math.abs(r-q)));
   if(r>R.bullOut&&r<R.dbOut+2){const da=Math.abs(((a+9)%18)-9);m=Math.min(m,Math.abs(9-da)*Math.PI/180*r)}return m}
-function throwPos(){const k=rnd();let bx,by;
-  if(k<.45){bx=gauss()*38;by=-103+gauss()*38}                        // vers le T20
-  else if(k<.6){const a=rnd()*2*Math.PI,r=R.dbIn+rnd()*(R.dbOut-R.dbIn);bx=r*Math.sin(a);by=-r*Math.cos(a)} // doubles
-  else if(k<.7){const a=rnd()*2*Math.PI,r=rnd()*22;bx=r*Math.sin(a);by=-r*Math.cos(a)}  // bull
-  else if(k<.76){const a=rnd()*2*Math.PI,r=R.dbOut+3+rnd()*40;bx=r*Math.sin(a);by=-r*Math.cos(a)} // hors des points
-  else{const a=rnd()*2*Math.PI,r=rnd()*R.dbOut;bx=r*Math.sin(a);by=-r*Math.cos(a)}
+function throwPos(){const k=rT();let bx,by;
+  if(k<.45){bx=gaussT()*38;by=-103+gaussT()*38}                        // vers le T20
+  else if(k<.6){const a=rT()*2*Math.PI,r=R.dbIn+rT()*(R.dbOut-R.dbIn);bx=r*Math.sin(a);by=-r*Math.cos(a)} // doubles
+  else if(k<.7){const a=rT()*2*Math.PI,r=rT()*22;bx=r*Math.sin(a);by=-r*Math.cos(a)}  // bull
+  else if(k<.76){const a=rT()*2*Math.PI,r=R.dbOut+3+rT()*40;bx=r*Math.sin(a);by=-r*Math.cos(a)} // hors des points
+  else{const a=rT()*2*Math.PI,r=rT()*R.dbOut;bx=r*Math.sin(a);by=-r*Math.cos(a)}
   return[bx,by]}
 
 /* ---------- comparaison avec la détection de l'appli ---------- */
@@ -221,11 +230,11 @@ async function run(){
   while(turnN*3<NT){
     turnTruth=[];turnN++;
     for(let k=0;k<3&&(turnN-1)*3+k<NT;k++){
-      const[bx,by]=throwPos(),D=mkDart(bx,by,FLC[(turnN+k)%FLC.length],TYPE==="mix"?TLIST[turnN%TLIST.length]:TYPE==="mvgmix"?["mvg","mvgn","mvgv"][(turnN+k)%3]:TYPE),tr={bx,by,dir:D.d,label:FL.lab(FL.scoreAt(bx,by)),at:performance.now(),landed:true,bounce:rnd()<.06};
-      darts.push(D);turnTruth.push(tr);bump=rnd()<.15?12:0;L("lancer "+tr.label+(tr.bounce?" (rebond)":""));
+      const[bx,by]=throwPos(),D=mkDart(bx,by,FLC[(turnN+k)%FLC.length],TYPE==="mix"?TLIST[turnN%TLIST.length]:TYPE==="mvgmix"?["mvg","mvgn","mvgv"][(turnN+k)%3]:TYPE),tr={bx,by,dir:D.d,label:FL.lab(FL.scoreAt(bx,by)),at:performance.now(),landed:true,bounce:rT()<.06};
+      darts.push(D);turnTruth.push(tr);bump=rT()<.15?12:0;L("lancer "+tr.label+(tr.bounce?" (rebond)":""));
       if(tr.bounce){await wait(1600);darts.splice(darts.indexOf(D),1);tr.bounceGone=true;await wait(1800)}else await wait(3400);
     }
-    if(TEL){jolt={t:performance.now(),dx:(rnd()-.5)*24,dy:(rnd()-.5)*24,res:true};L("secousse (capture d'écran)")}
+    if(TEL){jolt={t:performance.now(),dx:(rT()-.5)*24,dy:(rT()-.5)*24,res:true};L("secousse (capture d'écran)")}
     await wait(500);
     // scénario « manuel » (un tour sur deux) : fléchettes retirées sans que la main soit vue, puis « Tour suivant » touché à la main
     if(MANUEL&&turnN%2===0){await wait(400);darts=[];L("retrait sans main");await wait(2200);
@@ -239,7 +248,10 @@ async function run(){
     for(let i=0;i<10;i++){hand.p=[mx+700-i*65,my+500-i*45];await wait(50)}
     await wait(600);darts=[];await wait(500);
     for(let i=0;i<10;i++){hand.p=[mx+50+i*90,my+50+i*70];await wait(50)}
-    hand=null;L("main partie");await wait(2600);
+    if(FINGER){ // un doigt reste devant la cible après le retrait, puis part
+      const r=FINGER==="in"?120:198,a=Math.atan2(mx-CX,-(my-CY))+(rT()-.5)*.6,q=proj([r*Math.sin(a),-r*Math.cos(a),8]);
+      finger={p:[q[0]+40,q[1]+60],a:-.3};hand=null;L("doigt reste");await wait(FHOLD);finger=null;L("doigt parti");await wait(2600)}
+    else{hand=null;L("main partie");await wait(2600)}
     for(const tr of turnTruth)if(!tr.matched&&!tr.bounce)res.push({kind:"manquee",want:tr.label,bx:tr.bx,by:tr.by,bd:boundaryDist(tr.bx,tr.by)});
     for(const tr of turnTruth)if(tr.bounce)res.push({kind:"rebond",want:tr.label,matched:!!tr.matched,fell:!!tr.fellSeen});
     status(summary().line);
