@@ -843,7 +843,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 (function(){
 "use strict";
 const $=id=>document.getElementById(id);
-const VER="v49";
+const VER="v50";
 /* ---------- langues : français par défaut à chaque démarrage, anglais ou espagnol au choix ---------- */
 // Le choix vaut tant que l'appli est ouverte ; à la fermeture complète, elle repart en français.
 let LANG="fr";try{const l=sessionStorage.getItem("fl_lang");if(l==="en"||l==="es")LANG=l}catch(e){}
@@ -2925,7 +2925,7 @@ const det={
     let off=0,ang=0;
     // 2) suivi pas à pas : la fenêtre suit l'axe (centre et direction lissés), on franchit les passages peu contrastés
     const band=Math.max(2.5,3.2*gl),gapBig=Math.max(5,11*g),gapSmall=Math.max(3,4*g),wid=[];let seenBar=false;
-    let last=0,miss=0,run=0,pend=null,s=0,front=null,barW=0;const wsAll=[];
+    let last=0,miss=0,run=0,pend=null,s=0,front=null,barW=0,bridges=0;const wsAll=[];
     // longueur maximale plausible : une fléchette fait ~15 cm, quelle que soit son inclinaison
     let lim=reach;if(tail){for(let s2=0;s2<=reach;s2+=Math.max(2,4*g)){const px=(X0+dx*s2)/sP-.5,py=(Y0+dy*s2)/sP-.5,Cb=this.p2b(px,py);if(!Cb)break;
       const Lm=Math.max(this.dlenT(Cb,160,0),this.dlenT(Cb,160,.55),this.dlenT(Cb,160,-.15))*1.08;if(Math.hypot(px-tail[0],py-tail[1])>Lm){lim=s2;break}}}
@@ -2935,7 +2935,15 @@ const det={
       if(n){run++;if(miss>0&&run<3){pend=pend||s}else{
           if(n>=2){const co=so/n;off+=Math.max(-.25,Math.min(.25,co*.3));ang+=Math.max(-.004,Math.min(.004,co*.002))}
           last=s;miss=0;pend=null;wsAll.push([s,n*.5]);if(n*.5>=Math.max(2.5,5*gl))seenBar=true}}
-      else{run=0;miss+=.5;if(miss>(seenBar?gapSmall:gapBig))break} // après le corps de la fléchette : plus de saut (ombre)
+      else{run=0;miss+=.5;if(miss>(seenBar?gapSmall:gapBig)){
+        // fût à bagues sombres (ou pointe) qui se confond par endroits avec le fond : la fléchette reprend un peu plus loin, dans
+        // l'axe. On regarde plus loin (≈15 mm) et on reprend le suivi si on y retrouve un vrai morceau aligné (≥ 3 pas d'affilée)
+        if(!window.__noBridge&&bridges<2){let found=-1,rr=0;const bw2=Math.max(1.5,band*.6);
+          for(let s2=s+.5;s2<=Math.min(lim,s+Math.max(8,14*g));s2+=.5){let n2=0;const c2x=X1+dx*s2+qx2*off,c2y=Y1+dy*s2+qy2*off;
+            for(let o=-bw2;o<=bw2;o+=.5)if(on(c2x+qx2*o,c2y+qy2*o))n2++;
+            if(n2){if(++rr>=6){found=s2-2.5;break}}else rr=0}
+          if(found>0){bridges++;s=found-.5;miss=0;run=3;off+=ang*.5;continue}}
+        break}} // après le corps de la fléchette : plus de saut (ombre)
       off+=ang*.5;
     }
     // largeur : fût épais puis pointe fine -> début de la pointe
@@ -2980,7 +2988,8 @@ const det={
         if(ix<0||iy<0||ix>=w||iy>=h)continue;const j=(iy*w+ix)*4,sr=r[j]*k0+r[j+1]*k1+r[j+2]*k2;if(sr<200)continue;kn=true;if(c[j]+c[j+1]+c[j+2]<sr*.8){dk=true;break}}
       if(kn){dkK++;if(dk)dkN++}}
     this._rfInfo={front,last,PL,dark:dkK?+(dkN/dkK).toFixed(2):-1,barW:+barW.toFixed(1),gl:+gl.toFixed(2),g:+g.toFixed(2),occ,wsN:wsAll.length,seenBar};
-    if(front!==null&&barW/gl>=5&&(last-front)/g<(window.__noPt?.5:PL*.45))end=Math.min(lim,Math.max(last,front+PL*g)); // pointe pas (ou à peine) vue : bout du fût + longueur de pointe
+    // (image peu détaillée, moins de 1,2 px par mm : le fût paraît plus fin qu'il n'est, on accepte un fût vu à partir de 3 mm)
+    if(front!==null&&barW/gl>=(g<1.2?3:5)&&(last-front)/g<(window.__noPt?.5:PL*.45))end=Math.min(lim,Math.max(last,front+PL*g)); // pointe pas (ou à peine) vue : bout du fût + longueur de pointe
     else if(!occ&&front!==null&&barW/gl>=5){const pl=(last-front)/g;if(pl>12&&pl<36){(this.ptH=this.ptH||[]).push(pl);if(this.ptH.length>15)this.ptH.shift();const so=this.ptH.slice().sort((a,b)=>a-b);if(so.length>=3)this.ptLen=Math.max(16,Math.min(32,so[so.length>>1]))}}
     if(this._rfT)this._rfT.push(['fin',performance.now()]);
     const fx=X1+dx*end+qx2*off,fy=Y1+dy*end+qy2*off;
@@ -3106,7 +3115,7 @@ if(NATIVE)setTimeout(()=>UPD.check(false),4000); // vérification discrète au d
 
 // banc d'essai de la détection (adresse avec ?banc) : rien n'est chargé en temps normal
 if(/[?&](banc|test)\b/.test(location.search)){
-  window.__fl={get Hi(){return Hi},applyH,startStream:s=>startStream(s,false),get game(){return game},det,scoreAt,lab,R,ORDER,settings,newGame,applyZoom,
+  window.__fl={get diagLog(){return diagLog},get Hi(){return Hi},applyH,startStream:s=>startStream(s,false),get game(){return game},det,scoreAt,lab,R,ORDER,settings,newGame,applyZoom,
     ready:()=>!autoCal.on&&!!H&&!!det.ctx,addDart,mk,nextTurn};
   if(/[?&]banc\b/.test(location.search)){hideHome();const sc=document.createElement("script");sc.src="banc.js";document.body.append(sc)}
 }

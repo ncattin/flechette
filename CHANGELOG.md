@@ -2,6 +2,18 @@
 
 Les versions précédentes restent toutes dans l'historique GitHub (onglet « Commits ») : on peut revenir à n'importe laquelle.
 
+## v50
+
+- **Pointe mieux trouvée sur les fléchettes à fût bagué et pointe sombre** (les fléchettes de Nathan). Réglé sur la vidéo
+  REC d'une vraie partie (24 fléchettes, rejouée dans l'appli comme une caméra) :
+  - le suivi fin ne s'arrête plus au milieu du fût quand une bague sombre se confond avec le fond : s'il retrouve la
+    fléchette un peu plus loin dans l'axe (≈ 15 mm), il continue ;
+  - quand l'image est peu détaillée (moins de 1,2 px par mm, cible petite dans l'image), le fût paraît plus fin qu'il
+    n'est : la règle « pointe pas vue → bout du fût + longueur de pointe » s'applique dès 3 mm de fût vu (au lieu de 5).
+  - Vidéo de la partie : 15,6 justes sur 24 en v49 (moyenne de 5 passages) → 17,5 en v50. Banc (mêmes lancers que v49) :
+    classiques 19/20 contre 14/20, Winmau-like 16/19 contre 15/19, noires 12/19 contre 11/19.
+- Outil de test : `replay.py` rejoue une vidéo REC de l'appli comme si c'était la caméra.
+
 ## v49
 
 - **Plus de 0 comptés tout seuls quand un doigt reste devant la cible** après le retrait des fléchettes. L'image
