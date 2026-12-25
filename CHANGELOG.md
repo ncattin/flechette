@@ -2,6 +2,15 @@
 
 Les versions précédentes restent toutes dans l'historique GitHub (onglet « Commits ») : on peut revenir à n'importe laquelle.
 
+## v51
+
+- **Plus de tour bloqué quand on allume (ou éteint) la lampe de la cible pendant un tour** (« Retire les fléchettes pour
+  continuer » qui ne part plus). L'image « cible vide » ne correspondait plus du tout, donc le retrait n'était jamais
+  reconnu : vu sur la vidéo REC de Nathan (25 s bloqué en vrai, bloqué jusqu'à la fin en relecture). Maintenant : si on
+  attend le retrait, qu'une grande partie de la cible a changé (lumière) et que l'image est stable sans main depuis 2,5 s
+  après le passage d'une main, le retrait est validé et les images de référence sont reprises.
+- `tscore.py` : note une relecture en appariant chaque vraie fléchette (instant + score) à la détection la plus proche.
+
 ## v50
 
 - **Pointe mieux trouvée sur les fléchettes à fût bagué et pointe sombre** (les fléchettes de Nathan). Réglé sur la vidéo

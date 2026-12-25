@@ -843,7 +843,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 (function(){
 "use strict";
 const $=id=>document.getElementById(id);
-const VER="v50";
+const VER="v51";
 /* ---------- langues : français par défaut à chaque démarrage, anglais ou espagnol au choix ---------- */
 // Le choix vaut tant que l'appli est ouverte ; à la fermeture complète, elle repart en français.
 let LANG="fr";try{const l=sessionStorage.getItem("fl_lang");if(l==="en"||l==="es")LANG=l}catch(e){}
@@ -2654,13 +2654,13 @@ const det={
       this.prevMask=any?pm:null}
     const m=this.mask,W=this.PW,N=W*this.PH,eA=this.norm(this.empty,cur),rA=this.norm(this.ref,cur);
     const bE=new Uint8Array(N),bR=new Uint8Array(N);let nR=0;
-    for(let i=0,j=0;i<N;i++,j+=4){if(!m[i]||!this.inV(i))continue;if(this.rdiff(cur,eA,i,j,t)&&!this.shadow(cur,eA,j))bE[i]=1;if(this.rdiff(cur,rA,i,j,t)){nR++;if(!this.shadow(cur,rA,j))bR[i]=1}}
+    let nE=0;for(let i=0,j=0;i<N;i++,j+=4){if(!m[i]||!this.inV(i))continue;if(this.rdiff(cur,eA,i,j,t)&&!this.shadow(cur,eA,j)){bE[i]=1;nE++}if(this.rdiff(cur,rA,i,j,t)){nR++;if(!this.shadow(cur,rA,j))bR[i]=1}}
     const cpt=c=>c.x1-c.x0<W*.55&&c.y1-c.y0<this.PH*.55,cE=this.blobs(bE,minP*.5).filter(c=>cpt(c)&&!this.isHand(c)&&c.n/(this.mm*this.mm)<2600*this.tiltK()),bigE=cE.length?cE[0].n:0;
     // 0) main ou gros objet devant la cible : on attend qu'il parte, sans rien compter
     const allR=this.blobs(bR,minP*.5);let nRE=0;for(let i=0;i<N;i++)if(bR[i]&&bE[i])nRE++;
     // main ou gros objet = ce qui diffère à la fois de l'image précédente ET de la cible vide (des fléchettes retirées ne comptent pas)
     if(nRE>this.maskN*.22||allR.some(c=>this.isHand(c)&&this.fresh(c,cur,eA,t)>.45)){
-      this.handSeen=Date.now();
+      this.handSeen=Date.now();this.handT=Date.now();
       // immobile depuis un moment : ce n'est pas une main mais un changement durable (lumière, objet posé) -> nouvelle référence
       if(this.stable>=2){if(!this.stillHand)this.stillHand=Date.now();else if(Date.now()-this.stillHand>4000){this.stillHand=0;this.setRef(cur);setStatus("Changement de l'image ignoré","on");return}}else this.stillHand=0;
       setStatus("Main devant la cible…","busy");return}
@@ -2671,8 +2671,13 @@ const det={
     const gone=tips.length>0&&tips.every(bp=>this.isGone(bp,bE));
     if(this.pendingRemoval&&gone&&!hadHand&&bigE>=minP*.8){ // retrait fait, et la 1re fléchette du joueur suivant est déjà là
       this.pendingRemoval=false;const kF=this.refF;this.setRef(this.empty);this.refF=kF;this.refFpend=false;setStatus("En attente d'une fléchette","on");return}
+    // lumière changée (lampe de la cible allumée ou éteinte) pendant qu'on attend le retrait : l'image « cible vide » ne correspond
+    // plus du tout (une grande partie de la cible diffère), donc le retrait ne serait jamais reconnu et le tour resterait bloqué.
+    // Image stable, plus de main depuis 2,5 s après qu'une main est venue : retrait fait, on reprend les images de référence.
+    const lightCh=!window.__noLight&&(locked()||this.removing)&&!hadHand&&this.handT&&Date.now()-this.handT>2500&&nE>this.maskN*.12&&this.stable>=2&&nR<this.maskN*.05;
+    if(lightCh)this.base=null;
     // 1) la cible est redevenue vide : fléchettes retirées
-    if(bigE<minP*.8||(gone&&(this.removing||this.pendingRemoval||locked()))){
+    if(lightCh||bigE<minP*.8||(gone&&(this.removing||this.pendingRemoval||locked()))){
       this.settleT0=Date.now();this.settleUntil=this.settleT0+700;this.setRef(cur);this.setEmptySafe(cur,t,minP);const wasRemoving=this.removing;this.removing=0;
       if(this.pendingRemoval){this.pendingRemoval=false;setStatus("Cible vide, à toi de jouer","on");return}
       // aucune main vue et tour pas fini : la (les) fléchette(s) sont tombées -> ratées, le joueur continue
